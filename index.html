@@ -921,6 +921,49 @@ html.cf-calm *,html.cf-calm *::before,html.cf-calm *::after{animation:none!impor
 #p-dictee .dc-stars{font-size:34px;text-align:center}
 #p-dictee .dc-seg{font-weight:900;text-align:center;font-size:18px;margin:4px 0}
 .lc-list{display:grid;gap:8px}.lc-w{display:grid;grid-template-columns:34px 1fr 1fr;align-items:stretch;gap:6px}.lc-e{font-size:24px;text-align:center;align-self:center}.lc-b{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:56px;border-radius:14px;border:3px solid rgba(29,36,51,.14);padding:4px 10px;font:inherit;text-align:left;color:#1d2433;-webkit-tap-highlight-color:transparent}.lc-b i{font-style:normal;font-size:12px;opacity:.7;font-weight:800}.lc-b b{font-weight:900;font-size:clamp(15px,4.2vw,19px)}.lc-b span{font-weight:700;font-size:clamp(14px,3.8vw,17px)}.lc-b.de{background:#e7f5ff;border-color:#74c0fc}.lc-b.fr{background:#ebfbee;border-color:#8ce99a}.lc-b:active{transform:scale(.97);background:#fff3bf}
+#p-poesie{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;padding-bottom:40px}
+#p-poesie .po-sel{display:flex;gap:8px;margin:4px 0 8px;flex-wrap:wrap}
+#p-poesie .po-sel button{flex:1 1 140px;border:3px solid rgba(29,36,51,.18);background:#fff;border-radius:16px;padding:8px 10px;font:800 15px/1.2 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;color:#1d2433;display:flex;gap:8px;align-items:center;text-align:left;min-height:48px}
+#p-poesie .po-sel button b{font-size:26px}
+#p-poesie .po-sel button small{display:block;font-weight:700;color:#6c757d;font-size:11px}
+#p-poesie .po-sel button[aria-pressed=true]{background:#e7f5ff;border-color:#1c7ed6}
+#p-poesie .po-steps{display:flex;gap:6px;overflow-x:auto;margin:6px 0 8px;padding:8px 2px 2px;scrollbar-width:none}
+#p-poesie .po-steps::-webkit-scrollbar{display:none}
+#p-poesie .po-st{flex:1 0 auto;min-width:60px;border:3px solid rgba(29,36,51,.18);background:#fff;border-radius:16px;padding:5px 4px;font-weight:800;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;font-family:inherit;color:#1d2433}
+#p-poesie .po-st b{font-size:21px;line-height:1.1}
+#p-poesie .po-st[aria-pressed=true]{background:#fff3bf;border-color:#f08c00}
+#p-poesie .po-st.done::after{content:"✅";position:absolute;top:-9px;right:-4px;font-size:15px}
+#p-poesie .po-str{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+#p-poesie .po-str button{border:2px solid rgba(29,36,51,.16);background:#fff;border-radius:999px;padding:6px 11px;font:700 13px/1 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;min-height:36px;color:#1d2433}
+#p-poesie .po-str button[aria-pressed=true]{background:#bfeebf;border-color:#2f9e44}
+#p-poesie .po-card{background:#fffdf3;border:3px solid #f2dc8a;border-radius:20px;padding:14px 14px 10px}
+#p-poesie .po-ti{font:800 20px/1.2 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;margin:0 0 8px;color:#1d2433}
+#p-poesie .po-s{margin:0 0 14px;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid rgba(29,36,51,.08)}
+#p-poesie .po-s h5{margin:0 0 4px;font:800 11px/1 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;letter-spacing:.05em;text-transform:uppercase;color:#7a6a2a;display:flex;justify-content:space-between;align-items:center}
+#p-poesie .po-l{display:flex;gap:6px;align-items:baseline;font-size:19px;line-height:1.55;color:#1d2433}
+#p-poesie .po-n{flex:0 0 18px;font:800 11px/1 "Trebuchet MS",system-ui,sans-serif;color:#adb5bd;text-align:right}
+#p-poesie .po-r{border-bottom:4px solid var(--rc);padding-bottom:0;font-weight:800}
+#p-poesie .po-sp{border:2px solid rgba(29,36,51,.15);background:#fff;border-radius:999px;font-size:15px;min-width:34px;min-height:30px;padding:0 8px}
+#p-poesie .po-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+#p-poesie .po-go{flex:1 1 140px;border:3px solid #1c7ed6;background:#4dabf7;color:#fff;border-radius:14px;min-height:48px;font:800 16px/1 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;box-shadow:0 3px 0 #1864ab}
+#p-poesie .po-go.alt{background:#fff;color:#1d2433;border-color:rgba(29,36,51,.25);box-shadow:none}
+#p-poesie .po-w{font-size:19px;line-height:2}
+#p-poesie .po-in{font:700 18px/1.2 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;border:0;border-bottom:3px solid #1c7ed6;background:#e7f5ff;border-radius:6px 6px 0 0;padding:2px 4px;text-align:center;min-width:44px;color:#1d2433}
+#p-poesie .po-in.ok{background:#d3f9d8;border-color:#2f9e44}#p-poesie .po-in.ko{background:#ffe3e3;border-color:#e03131}
+#p-poesie .po-ans{color:#2f9e44;font-weight:800;font-size:14px}
+#p-poesie .po-or{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+#p-poesie .po-or button{border:3px solid rgba(29,36,51,.18);background:#fff;border-radius:14px;padding:9px 12px;font:700 17px/1.3 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;text-align:left;min-height:46px;color:#1d2433}
+#p-poesie .po-or.ans button{background:#e7f5ff;border-color:#1c7ed6}
+#p-poesie .po-or.ans button.ok{background:#d3f9d8;border-color:#2f9e44}#p-poesie .po-or.ans button.ko{background:#ffe3e3;border-color:#e03131}
+#p-poesie textarea.po-ta{width:100%;min-height:150px;font:700 18px/1.5 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;border:3px solid #1c7ed6;border-radius:14px;padding:10px;box-sizing:border-box;background:#fff;color:#1d2433}
+#p-poesie .po-fb{margin:10px 0;padding:10px 12px;border-radius:14px;font-weight:700}
+#p-poesie .po-fb.ok{background:#d3f9d8;border:2px solid #2f9e44}#p-poesie .po-fb.ko{background:#fff4e6;border:2px solid #f08c00}
+#p-poesie .po-d{font-size:18px;line-height:1.9}
+#p-poesie .po-d .eq{color:#1d2433}#p-poesie .po-d .del{background:#ffe3e3;border-bottom:3px dotted #e03131;border-radius:4px;padding:0 3px}#p-poesie .po-d .ins{text-decoration:line-through;color:#e03131}#p-poesie .po-d .sub{background:#fff3bf;border-bottom:3px solid #f08c00;border-radius:4px;padding:0 3px}
+#p-poesie .po-hint{color:#868e96;font-weight:800}
+#p-poesie .po-lv{display:flex;gap:6px;margin:0 0 8px}
+#p-poesie .po-lv button{flex:1;border:2px solid rgba(29,36,51,.16);background:#fff;border-radius:12px;min-height:40px;font:800 13px/1.1 "Trebuchet MS",system-ui,sans-serif;font-family:inherit;color:#1d2433}
+#p-poesie .po-lv button[aria-pressed=true]{background:#ffe8cc;border-color:#f08c00}
 </style>
 </head>
 <body>
@@ -1006,6 +1049,7 @@ html.cf-calm *,html.cf-calm *::before,html.cf-calm *::after{animation:none!impor
 <section class="page" data-sec="fr" id="p-conj" data-label="📘 Conjugaison"></section>
 <section class="page" data-sec="fr" id="p-ortho" data-label="✏️ Orthographe"></section>
 <section class="page" data-sec="fr" id="p-dictee" data-label="✍️ Dictée"></section>
+<section class="page" data-sec="fr" id="p-poesie" data-label="🎭 Poésies"></section>
 <section class="page" data-sec="fr" id="p-sons" data-label="📖 Lecture"></section>
 <section class="page" data-sec="fr" id="p-genre" data-label="🏷️ Genre"></section>
 <section class="page" data-sec="fr" id="p-gram" data-label="📐 Grammaire"><div class="gk-nav"><button class="gk-open on" id="gkCo"><b>🖍️</b>Colorie la phrase</button><button class="gk-open" id="gkBtn"><b>📘</b>Apprendre les règles</button><button class="gk-open" id="gkTr"><b>🏋️</b>M’entraîner aux règles</button></div><div id="p-gramS" hidden></div><div id="p-gramT"></div></section>
@@ -1025,6 +1069,7 @@ html.cf-calm *,html.cf-calm *::before,html.cf-calm *::after{animation:none!impor
 /* ===== Historique des versions : à éditer à la main (plus récent en haut) ===== */
 const CHANGELOG = [
   { date: "2026-11-28", versions: [
+    { v: "10.42", desc: "Nouvelle section Poésies (4H)" },
     { v: "10.41", desc: "Grammaire 6H : groupe verbal, CC, CDN" },
   ] },
   { date: "2026-10-17", versions: [
@@ -8004,6 +8049,109 @@ function s6(){ let mode=SV.mode||'gap', gi=0, punc=true, hidden=false;
 }
 paintSteps(); go(1);
 window.__dic={DICT,diff,TOK,kind,parseAnn};
+})();
+</script>
+<script>
+/* ===== Poésies : apprendre une poésie pas à pas (écouter, lire, mots cachés, ordre, réciter) ===== */
+(function(){
+'use strict';
+const root=document.getElementById('p-poesie'); if(!root) return;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const seq=a=>{ try{ if(window.DLspeakSeq) DLspeakSeq(a); else if(window.speak) speak(a.map(x=>x.t).join('. '),'fr'); }catch(e){} };
+const say=t=>seq([{t:String(t).replace(/[«»]/g,''),l:'fr'}]);
+const pc=ok=>{ try{ window.PCev&&PCev(!!ok); }catch(e){} };
+const KEY='dl-poe-v1'; let SV={}; try{ SV=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ SV={}; } SV.done=SV.done||{};
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(SV)); }catch(e){} };
+/* ---------- les poésies : une strophe = tableau de vers ; « |A » après un vers = lettre de rime ---------- */
+const POEMS=[
+ {id:'nicolas',ic:'🎅',title:'Saint Nicolas',sub:'4 strophes',st:[
+  ['La mitre bien plantée,|A','la crosse au côté,|A','j’ai vu Saint Nicolas','avec son âne gris.'],
+  ['La mitre bien plantée,|A','la crosse au côté,|A','la barbe au vent,|B','c’est l’ami des enfants.|B'],
+  ['Méfie-toi Saint Nicolas !','Tout au long de ton voyage|D','de la pluie coquine','qui se pose sur les toits.|C'],
+  ['Tu pourrais Saint Nicolas,','entraîné par tes bagages,|D','trébucher, glisser et puis','tomber du haut des toits.|C']]},
+ {id:'marron',ic:'🌰',title:'Le petit marron',sub:'4 strophes',st:[
+  ['Un petit marron|A','Tombe sans raison|A','Sur le grand chapeau','d’un beau champignon.|A'],
+  ['« Aïe ! Ouille ! Ouille !','Dit le champignon,|A','En voilà de drôles de façons ! »|A'],
+  ['Le petit marron très gêné bredouille :'],
+  ['« Désolé Monsieur,','Mais l’automne est arrivé.|B','Dans ma jolie bogue,','Je n’ai pu rester !|B','L’automne est arrivé ! »|B']]}
+];
+const RC={A:'#e03131',B:'#1c7ed6',C:'#2f9e44',D:'#f08c00'};
+POEMS.forEach(p=>{ p.S=p.st.map(s=>s.map(l=>{ const m=/^(.*)\|([A-D])$/.exec(l); return {t:m?m[1]:l,r:m?m[2]:''}; })); });
+const STEPS=[['👂','Écouter'],['📖','Lire'],['🕳️','Mots cachés'],['🧩','Remettre'],['🎤','Réciter']];
+const st={p:0,step:0,s:-1,lv:1,hid:null,ord:null,fb:null,hint:false};
+const P=()=>POEMS[st.p];
+const sel=()=>st.s<0?P().S.map((_,i)=>i):[st.s];
+const isDone=n=>!!(SV.done[P().id]&&SV.done[P().id][n]);
+const mark=n=>{ SV.done[P().id]=SV.done[P().id]||{}; if(!SV.done[P().id][n]){ SV.done[P().id][n]=1; save(); paintTop(); } };
+const clean=s=>s.replace(/[«»]/g,'').trim();
+const TOK=s=>(s.replace(/[’‘`´]/g,"'").match(/[\p{L}\p{M}]+(?:['-][\p{L}\p{M}]+)*/gu)||[]);
+const normW=w=>w.toLowerCase();
+root.innerHTML='<div class="po-sel" id="poSel"></div><div class="po-steps" id="poSt"></div><div class="po-str" id="poStr"></div><div id="poMain"></div>';
+const $=id=>root.querySelector('#'+id);
+function paintTop(){
+  $('poSel').innerHTML=POEMS.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===st.p}"><b>${p.ic}</b><span>${esc(p.title)}<small>${p.sub}</small></span></button>`).join('');
+  $('poSt').innerHTML=STEPS.map((x,i)=>`<button class="po-st${isDone(i)?' done':''}" data-n="${i}" aria-pressed="${i===st.step}"><b>${x[0]}</b>${x[1]}</button>`).join('');
+  $('poStr').innerHTML=`<button data-s="-1" aria-pressed="${st.s<0}">Tout le poème</button>`+P().S.map((_,i)=>`<button data-s="${i}" aria-pressed="${st.s===i}">Strophe ${i+1}</button>`).join('');
+}
+const poemTxt=idx=>idx.map(i=>P().S[i].map(l=>l.t).join(' ')).join(' ');
+function lineHtml(l,n){ const w=l.t; if(!l.r) return `<div class="po-l"><span class="po-n">${n}</span><span>${esc(w)}</span></div>`;
+  const m=/^(.*?)([\p{L}\p{M}'’-]+)([^\p{L}\p{M}]*)$/u.exec(w); return `<div class="po-l"><span class="po-n">${n}</span><span>${m?esc(m[1]):''}<span class="po-r" style="--rc:${RC[l.r]}">${m?esc(m[2]):esc(w)}</span>${m?esc(m[3]):''}</span></div>`; }
+function stropheHtml(i,withSp){ const s=P().S[i]; return `<div class="po-s"><h5>Strophe ${i+1}${withSp?`<button class="po-sp" data-say="${i}" aria-label="Écouter la strophe ${i+1}">🔊</button>`:''}</h5>${s.map((l,j)=>lineHtml(l,j+1)).join('')}</div>`; }
+function paintMain(){
+  const m=$('poMain'); const f=[stepListen,stepRead,stepHide,stepOrder,stepRecite][st.step]; m.innerHTML=f();
+  if(st.step===2) bindHide(); if(st.step===4) bindRecite();
+}
+/* 1 · Écouter */
+function stepListen(){ return `<div class="po-card"><h3 class="po-ti">${P().ic} ${esc(P().title)}</h3>${sel().map(i=>stropheHtml(i,true)).join('')}<div class="po-btns"><button class="po-go" data-a="all">🔊 Écouter ${st.s<0?'tout le poème':'la strophe'}</button><button class="po-go alt" data-a="slow">🐢 Vers par vers</button></div><p class="po-hint">Écoute 3 fois, puis dis-le avec la voix. Passe ensuite à <b>Lire</b>.</p></div>`; }
+/* 2 · Lire : rimes */
+function stepRead(){ const used=[...new Set(P().S.flat().map(l=>l.r).filter(Boolean))]; return `<div class="po-card"><h3 class="po-ti">${P().ic} ${esc(P().title)}</h3><p class="po-hint">Les mots qui <b>riment</b> (qui finissent avec le même son) ont la même couleur : ${used.map(r=>`<span class="po-r" style="--rc:${RC[r]}">rime ${r}</span>`).join(' ')}</p>${sel().map(i=>stropheHtml(i,true)).join('')}<div class="po-btns"><button class="po-go" data-a="next">➡️ J’ai bien lu, je cache des mots !</button></div></div>`; }
+/* 3 · Mots cachés */
+function newHide(){ const lines=[]; sel().forEach(i=>P().S[i].forEach((l,j)=>lines.push({s:i,j,t:l.t})));
+  const R=[.25,.5,1][st.lv]; const toks=[]; lines.forEach(l=>{ const parts=l.t.split(/(\s+)/); parts.forEach(p=>{ if(/^\s+$/.test(p)||!p) return; const m=/^([^\p{L}\p{M}]*)([\p{L}\p{M}][\p{L}\p{M}'’-]*)([^\p{L}\p{M}]*)$/u.exec(p); if(m&&m[2].length>=3) toks.push({l,p,m}); }); });
+  const n=Math.max(1,Math.round(toks.length*R)); const hide=new Set(shuf(toks.map((_,i)=>i)).slice(0,n)); st.hid={lines,toks,hide,done:false}; }
+function stepHide(){ if(!st.hid) newHide(); const H=st.hid; let ti=0, k=0;
+  const body=H.lines.map(l=>{ const parts=l.t.split(/(\s+)/); const hh=parts.map(p=>{ if(/^\s+$/.test(p)||!p) return p; const m=/^([^\p{L}\p{M}]*)([\p{L}\p{M}][\p{L}\p{M}'’-]*)([^\p{L}\p{M}]*)$/u.exec(p); if(m&&m[2].length>=3){ const idx=ti++; if(H.hide.has(idx)){ const id=k++; return esc(m[1])+`<input class="po-in" data-k="${id}" data-w="${esc(m[2])}" size="${Math.max(3,m[2].length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="mot caché">`+esc(m[3]); } } return esc(p); }).join(''); return `<div class="po-w">${hh}</div>`; }).join('');
+  return `<div class="po-card"><h3 class="po-ti">${P().ic} ${esc(P().title)}</h3><div class="po-lv">${['Quelques mots','La moitié','Presque tout'].map((t,i)=>`<button data-lv="${i}" aria-pressed="${i===st.lv}">${t}</button>`).join('')}</div>${body}<div id="poFb"></div><div class="po-btns"><button class="po-go" data-a="chk">✅ Vérifier</button><button class="po-go alt" data-a="new">🔄 Autres mots</button><button class="po-go alt" data-a="listen">🔊 Écouter</button></div></div>`; }
+function bindHide(){ const ins=[...root.querySelectorAll('.po-in')]; ins.forEach((el,i)=>{ el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const nx=ins[i+1]; if(nx) nx.focus(); else chkHide(); } }); }); }
+function chkHide(){ const ins=[...root.querySelectorAll('.po-in')]; let ok=0; ins.forEach(el=>{ const g=el.value.trim().replace(/[’‘`´]/g,"'"), w=el.dataset.w.replace(/[’‘`´]/g,"'"); const good=g.toLowerCase()===w.toLowerCase(); el.classList.toggle('ok',good); el.classList.toggle('ko',!good); if(good) ok++; else { const sp=document.createElement('span'); sp.className='po-ans'; sp.textContent=' ('+el.dataset.w+')'; if(!el.nextSibling||!(el.nextSibling.className||'').includes('po-ans')) el.after(sp); } });
+  const all=ok===ins.length; $('poFb').innerHTML=`<div class="po-fb ${all?'ok':'ko'}">${all?'🌟 <b>Bravo !</b> Tous les mots sont justes.':`<b>${ok} / ${ins.length}</b> mots justes. Regarde les corrections en vert et réessaie.`}</div>`; pc(all); if(all&&st.lv>=1) mark(2); }
+/* 4 · Remettre en ordre */
+function newOrder(){ const cand=P().S.map((s,i)=>i).filter(i=>P().S[i].length>=3&&(st.s<0||i===st.s)); const i=cand.length?cand[Math.floor(Math.random()*cand.length)]:0; const L=P().S[i].map((l,j)=>({t:l.t,j})); let sh; let n=0; do{ sh=shuf(L); n++; }while(n<9&&sh.every((x,k)=>x.j===k)); st.ord={s:i,pool:sh,ans:[],done:false}; }
+function stepOrder(){ if(!st.ord) newOrder(); const O=st.ord;
+  const ans=O.ans.map((x,k)=>`<button data-r="${k}" class="${O.done?(x.j===k?'ok':'ko'):''}">${k+1}. ${esc(x.t)}</button>`).join('');
+  const pool=O.pool.filter(x=>!O.ans.includes(x)).map(x=>`<button data-o="${O.pool.indexOf(x)}">${esc(x.t)}</button>`).join('');
+  return `<div class="po-card"><h3 class="po-ti">${P().ic} Strophe ${O.s+1} : remets les vers dans l’ordre</h3><p class="po-hint">Touche les vers dans l’ordre. Touche un vers rangé pour l’enlever.</p><div class="po-or ans">${ans||'<span class="po-hint">…</span>'}</div><div class="po-or">${pool}</div><div id="poFb"></div><div class="po-btns"><button class="po-go" data-a="chk">✅ Vérifier</button><button class="po-go alt" data-a="new">🔄 Une autre strophe</button><button class="po-go alt" data-a="listen">🔊 Écouter</button></div></div>`; }
+/* 5 · Réciter */
+function stepRecite(){ const idx=sel(); const first=idx.map(i=>P().S[i].map(l=>clean(l.t).split(/\s+/)[0]+' …').join('<br>')).join('<br><br>');
+  return `<div class="po-card"><h3 class="po-ti">${P().ic} ${esc(P().title)}${st.s>=0?' · strophe '+(st.s+1):''}</h3><p class="po-hint">Dis-la à voix haute, puis écris-la de mémoire (un vers par ligne).</p>${st.hint?`<div class="po-s"><h5>Indice : le début de chaque vers</h5><div class="po-d">${first}</div></div>`:''}<textarea class="po-ta" id="poTa" placeholder="Écris la poésie ici…" autocapitalize="sentences" spellcheck="false"></textarea><div id="poFb"></div><div class="po-btns"><button class="po-go" data-a="chk">✅ Vérifier</button><button class="po-go alt" data-a="hint">💡 Indice</button><button class="po-go alt" data-a="see">👀 Voir le texte</button></div></div>`; }
+function bindRecite(){ const t=$('poTa'); if(t&&st.rec) t.value=st.rec; if(t) t.addEventListener('input',()=>{ st.rec=t.value; }); }
+function lcs(a,b){ const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0)); for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--) d[i][j]=normW(a[i])===normW(b[j])?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const out=[]; let i=0,j=0; while(i<n&&j<m){ if(normW(a[i])===normW(b[j])){ out.push({t:'eq',a:a[i]}); i++; j++; } else if(d[i+1][j]>=d[i][j+1]){ out.push({t:'del',a:a[i]}); i++; } else { out.push({t:'ins',b:b[j]}); j++; } } while(i<n) out.push({t:'del',a:a[i++]}); while(j<m) out.push({t:'ins',b:b[j++]});
+  const res=[]; for(let k=0;k<out.length;k++){ const o=out[k], nx=out[k+1]; if(o.t==='del'&&nx&&nx.t==='ins'){ res.push({t:'sub',a:o.a,b:nx.b}); k++; } else if(o.t==='ins'&&nx&&nx.t==='del'){ res.push({t:'sub',a:nx.a,b:o.b}); k++; } else res.push(o); } return res; }
+function chkRecite(){ const exp=TOK(poemTxt(sel())), got=TOK(($('poTa').value||'').replace(/\n/g,' ')); st.rec=$('poTa').value; const d=lcs(exp,got); const eq=d.filter(x=>x.t==='eq').length; const pct=exp.length?Math.round(eq/exp.length*100):0; const perfect=d.every(x=>x.t==='eq');
+  const h=d.map(o=>o.t==='eq'?`<span class="eq">${esc(o.a)}</span>`:o.t==='del'?`<span class="del">${esc(o.a)}</span>`:o.t==='ins'?`<span class="ins">${esc(o.b)}</span>`:`<span class="sub" title="Tu as écrit : ${esc(o.b)}">${esc(o.a)}</span>`).join(' ');
+  $('poFb').innerHTML=`<div class="po-fb ${perfect?'ok':'ko'}">${perfect?'🌟 <b>Parfait !</b> Tu sais cette poésie par cœur.':`<b>${pct}%</b> des mots sont justes. <small>Rouge pointillé = mot oublié · jaune = mal écrit · barré = en trop</small>`}<div class="po-d">${h}</div></div>`; pc(perfect); if(perfect&&st.s<0) mark(4); else if(perfect){ SV.done[P().id]=SV.done[P().id]||{}; SV.done[P().id]['s'+st.s]=1; save(); } }
+root.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!root.contains(b)) return;
+  if(b.dataset.p!==undefined){ st.p=+b.dataset.p; st.s=-1; st.hid=null; st.ord=null; st.rec=''; st.hint=false; paintTop(); paintMain(); return; }
+  if(b.dataset.n!==undefined){ st.step=+b.dataset.n; st.hid=null; st.ord=null; paintTop(); paintMain(); window.scrollTo({top:0}); return; }
+  if(b.dataset.s!==undefined&&b.closest('#poStr')){ st.s=+b.dataset.s; st.hid=null; st.ord=null; st.rec=''; paintTop(); paintMain(); return; }
+  if(b.dataset.say!==undefined){ say(P().S[+b.dataset.say].map(l=>l.t).join(' ')); return; }
+  if(b.dataset.lv!==undefined){ st.lv=+b.dataset.lv; st.hid=null; paintMain(); return; }
+  if(b.dataset.o!==undefined){ st.ord.pool.length&&st.ord.ans.push(st.ord.pool[+b.dataset.o]); paintMain(); return; }
+  if(b.dataset.r!==undefined){ if(!st.ord.done){ st.ord.ans.splice(+b.dataset.r,1); paintMain(); } return; }
+  const a=b.dataset.a; if(!a) return;
+  if(a==='all') return say(poemTxt(sel()));
+  if(a==='slow') return seq(sel().flatMap(i=>P().S[i].map(l=>({t:clean(l.t),l:'fr',pause:900}))));
+  if(a==='next'){ st.step=2; mark(1); paintTop(); paintMain(); return; }
+  if(a==='listen') return say(st.step===3&&st.ord?P().S[st.ord.s].map(l=>l.t).join(' '):poemTxt(sel()));
+  if(a==='new'){ if(st.step===2){ st.hid=null; } else st.ord=null; paintMain(); return; }
+  if(a==='hint'){ st.rec=($('poTa')||{}).value||st.rec; st.hint=!st.hint; paintMain(); return; }
+  if(a==='see'){ st.rec=($('poTa')||{}).value||''; const f=$('poFb'); f.innerHTML=`<div class="po-fb ko">${sel().map(i=>stropheHtml(i,false)).join('')}</div>`; return; }
+  if(a==='chk'){ if(st.step===2) return chkHide(); if(st.step===3){ const O=st.ord; if(O.ans.length<O.pool.length){ $('poFb').innerHTML='<div class="po-fb ko">Range d’abord tous les vers.</div>'; return; } O.done=true; const ok=O.ans.every((x,k)=>x.j===k); paintMain(); $('poFb').innerHTML=`<div class="po-fb ${ok?'ok':'ko'}">${ok?'🌟 <b>Bravo !</b> Les vers sont dans le bon ordre.':'Presque ! Les vers rouges ne sont pas à la bonne place. Réécoute la strophe.'}</div>`; pc(ok); if(ok) mark(3); return; } if(st.step===4) return chkRecite(); }
+});
+window.__poe={POEMS,lcs,TOK};
+paintTop(); paintMain();
 })();
 </script>
 </body>
