@@ -411,7 +411,7 @@ body[data-sec="fr"] .bar nav{justify-content:flex-start}body[data-sec="fr"] .tab
 .gm-y{box-shadow:inset 0 -.55em 0 #ffe9a0}.gm-g{box-shadow:inset 0 -.55em 0 #d4dcee}.gm-v{box-shadow:inset 0 -.55em 0 #cdeccd}
 .gm-c{color:#d6336c;font-weight:800}
 .k{padding:0 4px;border-radius:6px;font-weight:800;border-bottom:3px solid var(--k);background:var(--kb);color:#1d2433}
-.k-s{--k:#e0a800;--kb:#ffe9a0}.k-q{--k:#c2255c;--kb:#f3b6cd}.k-e{--k:#2f9e44;--kb:#cdeccd}.k-v{--k:#e03131;--kb:#ffc9c9}.k-o{--k:#1971c2;--kb:#cfe3fa}.k-k{--k:#0b7285;--kb:#c5ecf1}.k-t{--k:#d6336c;--kb:#fbd0e1}.k-g{--k:#5f3dc4;--kb:#dcd3f7}
+.k-s{--k:#e0a800;--kb:#ffe9a0}.k-q{--k:#6c757d;--kb:#dee2e6}.k-e{--k:#2f9e44;--kb:#cdeccd}.k-v{--k:#e03131;--kb:#ffc9c9}.k-o{--k:#1971c2;--kb:#cfe3fa}.k-k{--k:#0b7285;--kb:#c5ecf1}.k-t{--k:#d6336c;--kb:#fbd0e1}.k-g{--k:#5f3dc4;--kb:#dcd3f7}
 
 .pf2>b{background:#a86f00!important}.pf1{--k:#1c7ed6;--kb:#cfe8ff}.pf2{--k:#e0a800;--kb:#ffe58a}.pf3{--k:#2f9e44;--kb:#d3f0d3}
 .pfam{background:var(--kb)!important;border-radius:14px;padding:10px 12px;border:2px solid var(--k);display:flex;flex-direction:column;gap:2px}.pfam>b{display:block;background:var(--k);color:#fff;font-size:1.3em;font-weight:900;line-height:1.2;padding:9px 12px;border-radius:10px;margin:-2px -4px 4px;text-shadow:0 1px 2px rgba(0,0,0,.25)}.pfd{font-style:normal;font-size:1.05em;font-weight:700;margin:2px 0 4px}.pfd b{background:#fff;border-radius:6px;padding:0 6px;color:var(--k);font-size:1.1em}.pchs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.pch{display:inline-block;background:#fff;border:3px solid var(--k);border-radius:999px;padding:4px 14px;font-weight:900;font-size:1.2em;line-height:1.3;color:#1d2433;box-shadow:0 2px 0 var(--k)}.pfam small{margin-top:4px;display:block;font-style:italic}
@@ -1024,6 +1024,9 @@ html.cf-calm *,html.cf-calm *::before,html.cf-calm *::after{animation:none!impor
 <script>
 /* ===== Historique des versions : à éditer à la main (plus récent en haut) ===== */
 const CHANGELOG = [
+  { date: "2026-11-28", versions: [
+    { v: "10.41", desc: "Grammaire 6H : groupe verbal, CC, CDN" },
+  ] },
   { date: "2026-10-17", versions: [
     { v: "10.40", desc: "Leçons : son allemand et français" },
     { v: "10.39", desc: "Leçons : Wortschatz 1 et 2" },
@@ -5012,14 +5015,83 @@ function gmGN(g){
   let o=[ask].concat(inside.slice(0,2),pool).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4); o=shuffle(o);
   return {kind:'mcq',vis:`<div class="gm-s">${esc(txt)}</div>`,prompt:t===1?'Dans ce groupe nominal, quel est le <b>nom</b> (le noyau) ?':'Dans ce groupe nominal, quel est le <b>déterminant</b> ?',say:txt,lang:'fr',options:o,correct:o.indexOf(ask),explain:t===1?`Le <b>nom</b> est le mot principal du groupe : « <b>${esc(ask)}</b> ». On peut mettre un / une devant.`:`Le <b>déterminant</b> est le petit mot placé devant le nom : « <b>${esc(ask)}</b> ».`,after:`${t===1?'Nom':'Déterminant'} : ${ask}`};
 }
+
+/* ---- groupe verbal, CC, complément du nom, formes, ponctuation, alphabet, analyse (cahier 6H) ---- */
+const GV_S=[['Le chien','aboie','',''],['Un visiteur','approche','',''],['Il','pleut','',''],['Tu','écris','une lettre',''],['Tu','écris','une lettre','à ton cousin'],['Tata','aime','le cinéma',''],['Théo','pense','à elle',''],['Je','mange','des bonbons',''],['Mon frère','dort','',''],['Léa','range','sa chambre','']];
+function gmGV6(){
+  const t=rnd(4), cap=x=>x[0].toUpperCase()+x.slice(1);
+  if(t===0){ const A=['Le chien aboie.','Un visiteur approche.','Il pleut.','Le chat dort.'], B=['Le grand chien noir.','Mon frère et moi.','Dans le parc.','Les enfants de ma classe.'];
+    const ok=rnd(2)===0, s=pick(ok?A:B);
+    return {kind:'mcq',vis:`<div class="gm-s">${esc(s)}</div>`,prompt:'Est-ce une <b>phrase correcte</b> ? (Il faut un groupe verbal, donc un verbe.)',say:s,lang:'fr',options:['Oui, il y a un verbe','Non, il n’y a pas de verbe'],correct:ok?0:1,explain:ok?'Il y a un <b>verbe</b> : le groupe verbal est présent, la phrase est correcte.':'Il n’y a <b>pas de verbe</b> : sans groupe verbal, la phrase n’est pas correcte.',after:ok?'Phrase correcte : il y a un verbe.':'Sans verbe, pas de phrase.'}; }
+  const [su,v,c1,c2]=pick(GV_S), s=cap(su)+' '+v+(c1?' '+c1:'')+(c2?' '+c2:'')+'.', gv=v+(c1?' '+c1:'')+(c2?' '+c2:'');
+  if(t===1){ const o=shuffle([gv].concat([su,su+' '+v,c1||c2||'dans le jardin'].filter(x=>x!==gv)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4));
+    return {kind:'mcq',vis:`<div class="gm-s">${esc(s)}</div>`,prompt:'Quel est le <b>groupe verbal (GV)</b> ? Il contient au moins le verbe.',say:s,lang:'fr',options:o,correct:o.indexOf(gv),explain:`Le GV est « <b>${esc(gv)}</b> » : le verbe « ${esc(v)} »${c1?' et ses compléments':' (il n’a pas de complément)'}.`,after:`GV : ${gv}`}; }
+  if(t===2){ const o=shuffle([v].concat(['ton cousin','la lettre','cinéma','bonbons',su.split(' ')[0]].filter(x=>x!==v&&!v.includes(x)).slice(0,3)));
+    return {kind:'mcq',vis:`<div class="gm-s">${esc(s)}</div>`,prompt:'Quel est le <b>verbe</b>, le mot obligatoire du groupe verbal ?',say:s,lang:'fr',options:o,correct:o.indexOf(v),explain:`Le verbe « <b>${esc(v)}</b> » est le noyau du GV : il change avec « hier » / « demain ».`,after:`Verbe : ${v}`}; }
+  const n=(c1?1:0)+(c2?1:0); const o=['Aucun : le verbe est seul','1 complément du verbe','2 compléments du verbe'];
+  return {kind:'mcq',vis:`<div class="gm-s">${esc(s)}</div>`,prompt:'Combien de <b>compléments du verbe</b> y a-t-il dans le groupe verbal ?',say:s,lang:'fr',options:o,correct:n,explain:n?`Après le verbe « ${esc(v)} », on trouve ${n} complément${n>1?'s':''} : « ${esc(c1)}${c2?'  ›  '+esc(c2):''} ».`:`Le verbe « ${esc(v)} » est seul : le GV peut être réduit au verbe.`,after:`${n} complément(s) du verbe.`};
+}
+const CC_S=[['Antoine court','dans le parc','','l'],['Antoine court','tous les dimanches','','T'],['Antoine court','pour garder la forme','','Q'],['Antoine court','rapidement','','m'],['Je travaille','à Paris','','l'],['Je travaille','régulièrement','','m'],['Léa a joué','hier','','T'],['Léa a joué','dehors','','l'],['Les enfants restent','à cause de la pluie','','Q'],['Il ouvre la porte','avec précaution','','m'],['Nous mangeons','à midi','','T'],['Nous mangeons','à la cantine','','l'],['Elle pleure','à cause de la douleur','','Q'],['Le chat dort','sur le canapé','','l'],['Le chat dort','toute la nuit','','T'],['Il parle','doucement','','m'],['Je me lève','tôt','','T'],['Elle court','pour gagner la course','','Q']];
+const CC_N={l:['lieu','où ?','CCL'],T:['temps','quand ?','CCT'],Q:['cause','pourquoi ? / à cause de quoi ?','CCC'],m:['manière','comment ?','CCM']};
+function gmCC(){
+  const [a,cc,,k]=pick(CC_S), t=rnd(3), s=a+' '+cc+'.', cap=x=>x[0].toUpperCase()+x.slice(1);
+  const html=esc(a)+' <u class="gm-t">'+esc(cc)+'</u>.'; const keys=['l','T','Q','m'];
+  if(t===0){ const o=keys.map(x=>CC_N[x][0]+' ('+CC_N[x][2]+')'); return {kind:'mcq',vis:`<div class="gm-s">${html}</div>`,prompt:'Quel type de <b>complément circonstanciel</b> (CC) est souligné ?',say:s,lang:'fr',options:o,correct:keys.indexOf(k),explain:`Il répond à <b>${CC_N[k][1]}</b> : c’est un CC de <b>${CC_N[k][0]}</b> (${CC_N[k][2]}).`,after:`${cc} : CC de ${CC_N[k][0]}`}; }
+  if(t===1){ const o=keys.map(x=>CC_N[x][1]); return {kind:'mcq',vis:`<div class="gm-s">${html}</div>`,prompt:'À quelle <b>question</b> répond le groupe souligné ?',say:s,lang:'fr',options:o,correct:keys.indexOf(k),explain:`« ${esc(cc)} » répond à <b>${CC_N[k][1]}</b> : CC de ${CC_N[k][0]}.`,after:`Question : ${CC_N[k][1]}`,wide:true}; }
+  const w=a+'|'+cc, o=shuffle(['Oui, on peut le supprimer et le déplacer','Non, il est obligatoire']); const sup=a+'.', dep=cap(cc)+', '+a[0].toLowerCase()+a.slice(1)+'.';
+  return {kind:'mcq',vis:`<div class="gm-s">${html}</div>`,prompt:'Peut-on <b>supprimer</b> et <b>déplacer</b> le groupe souligné sans casser la phrase ?',say:s,lang:'fr',options:o,correct:o.indexOf('Oui, on peut le supprimer et le déplacer'),explain:`Oui : « ${esc(sup)} » reste correcte, et on peut dire « ${esc(dep)} ». C’est un <b>complément circonstanciel</b>, il n’est pas essentiel.`,after:'Le CC est facultatif et mobile.'};
+}
+const CDN_S=[['Mon cahier','de sciences','cahier'],['Certains livres','sans couverture','livres'],['Le village','de mon enfance','village'],['Cette machine','à coudre','machine'],['Les écharpes','en laine','écharpes'],['Des croquettes','pour chat','croquettes'],['Un grand pot','de crème','pot'],['Les belles tasses','à café','tasses'],['Quelques petits sacs','en plastique','sacs'],['Une histoire','sans fin','histoire'],['Les gants','de ma tante','gants']];
+function gmCDN(){
+  const [gn,cdn,nom]=pick(CDN_S), t=rnd(3), full=gn+' '+cdn, prep=cdn.split(' ')[0];
+  const html=esc(gn)+' <u class="gm-t">'+esc(cdn)+'</u>';
+  if(t===0){ const bad=shuffle(CDN_S.filter(x=>x[1]!==cdn).map(x=>x[1])).slice(0,3), o=shuffle([cdn].concat(bad)); return {kind:'mcq',vis:`<div class="gm-s">${esc(full)}</div>`,prompt:`Quel groupe est le <b>complément du nom « ${esc(nom)} »</b> ?`,say:full,lang:'fr',options:o,correct:o.indexOf(cdn),explain:`« <b>${esc(cdn)}</b> » complète le nom « ${esc(nom)} » : il commence par la préposition « ${esc(prep)} ».`,after:`CDN : ${cdn}`}; }
+  if(t===1){ const P=['à','de','en','pour','sans','avec','dans','par','vers','sous'], o=shuffle([prep].concat(shuffle(P.filter(x=>x!==prep)).slice(0,3))); return {kind:'mcq',vis:`<div class="gm-s">${html}</div>`,prompt:'Quelle <b>préposition</b> introduit le complément du nom ?',say:full,lang:'fr',options:o,correct:o.indexOf(prep),explain:`Le complément du nom est introduit par une <b>préposition</b> : « <b>${esc(prep)}</b> ».`,after:`Préposition : ${prep}`}; }
+  const o=shuffle([nom].concat(shuffle(CDN_S.filter(x=>x[2]!==nom).map(x=>x[2])).slice(0,3))); return {kind:'mcq',vis:`<div class="gm-s">${html}</div>`,prompt:'Le groupe souligné complète quel <b>nom</b> ?',say:full,lang:'fr',options:o,correct:o.indexOf(nom),explain:`Le complément du nom « ${esc(cdn)} » complète le nom « <b>${esc(nom)}</b> ».`,after:`Il complète : ${nom}`};
+}
+const PF_S=[['C’est incroyablement beau !','exc'],['Que cette maison est charmante !','exc'],['Comme ça semble loin !','exc'],['Tu es magnifique !','exc'],['Je n’ai rien vu d’intéressant.','neg'],['Mon chien ne mord pas.','neg'],['Je n’irai pas d’ici demain.','neg'],['Il ne pleut plus.','neg'],['J’y vais.','aff'],['Je vis toujours à Milan.','aff'],['Léa mange une pomme.','aff'],['Nous partons demain.','aff']];
+const PF_N={aff:'Affirmative',neg:'Négative',exc:'Exclamative'};
+function gmForme(){ const [s,k]=pick(PF_S), ks=['aff','neg','exc'];
+  return {kind:'mcq',vis:`<div class="gm-s">${esc(s)}</div>`,prompt:'Quelle est la <b>forme</b> de cette phrase ?',say:s,lang:'fr',options:ks.map(x=>PF_N[x]),correct:ks.indexOf(k),explain:k==='neg'?'Le verbe est entouré d’une <b>négation</b> (ne … pas / jamais / rien / plus / guère) : forme <b>négative</b>.':k==='exc'?'Elle exprime une émotion, avec « que », « comme », « quel » ou un ton fort, et finit par <b>!</b> : forme <b>exclamative</b>.':'Elle dit les choses telles qu’elles sont, sans négation : forme <b>affirmative</b>.',after:`Forme ${PF_N[k].toLowerCase()}.`}; }
+const PO_S=[['Où ai-je garé mon tracteur _','?'],['Sortez de mon champ _','!'],['Cette année, ma récolte est bonne _','.'],['Quel beau paysage _','!'],['Veux-tu venir avec nous _','?'],['Elle arrive _','.'],['Personne ne sut si elle arriva _','…']];
+const PO_V=[['Je range ma trousse _ mes cahiers _ ma pochette et mon agenda.',', ,'],['Ce matin_ je range mon cartable.',',']];
+function gmPonct(){
+  const t=rnd(3);
+  if(t===0){ const [s,k]=pick(PO_S), o=['.','?','!','…']; return {kind:'mcq',vis:`<div class="gm-s">${esc(s).replace('_','<b class="gm-gap">…</b>')}</div>`,prompt:'Quel signe de ponctuation <b>termine</b> cette phrase ?',say:s.replace(' _','').replace('_',''),lang:'fr',options:o,correct:o.indexOf(k),explain:{'.':'Le <b>point</b> : ton neutre, la phrase raconte.','?':'Le <b>point d’interrogation</b> : ton montant, on pose une question.','!':'Le <b>point d’exclamation</b> : ton explosif, une émotion ou un ordre.','…':'Les <b>points de suspension</b> : ils sollicitent l’imagination.'}[k],after:`Signe : ${k}`}; }
+  if(t===1){ const R=[['le point (.)','ton neutre, fin de phrase'],['le point d’interrogation (?)','ton montant, une question'],['le point d’exclamation (!)','ton explosif, une émotion'],['les points de suspension (…)','ils sollicitent l’imagination'],['la virgule ( , )','sépare les éléments d’une énumération, détache un groupe en début de phrase'],['les deux points ( : )','introduisent les paroles de quelqu’un'],['les guillemets (« »)','rapportent les paroles des personnages'],['le tiret ( – )','indique la prise de parole d’un personnage']];
+    const [n,d]=pick(R), o=shuffle([n].concat(shuffle(R.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3))); return {kind:'mcq',prompt:`Quel signe de ponctuation… <b>${esc(d)}</b> ?`,say:'',lang:'fr',options:o,correct:o.indexOf(n),explain:`C’est <b>${esc(n)}</b> : ${esc(d)}.`,after:`${n} : ${d}`,wide:true}; }
+  const L=[['Mon cartable contient des cahiers_ des stylos et une règle.','des cahiers, des stylos'],['Ce matin_ je range ma chambre.','Ce matin,'],['Il achète des pommes_ des poires et des bananes.','des pommes, des poires']]; const [s,why]=pick(L);
+  return {kind:'mcq',vis:`<div class="gm-s">${esc(s).replace('_','<b class="gm-gap">…</b>')}</div>`,prompt:'Quel signe manque à la place de <b>…</b> ?',say:'',lang:'fr',options:[',',':','?','!'],correct:0,explain:`La <b>virgule</b> sépare les éléments d’une énumération ou détache un groupe en début de phrase (${esc(why)}).`,after:'La virgule.'};
+}
+const AL_W=['orange','jaune','violet','ocre','chat','frelon','cahier','dormir','lire','respirer','vivre','pomme','banane','citron','fraise','table','chaise','lampe','livre','stylo','crayon','règle','gomme','école','jardin','maison','soleil','lune','étoile','nuage'];
+const AL_P=[['chat','chien','chaise'],['cahier','chat','frelon'],['cartable','cahier','crayon'],['lampe','lune','livre']];
+function gmAlpha(){
+  const t=rnd(4), cap=x=>x[0].toUpperCase()+x.slice(1);
+  if(t===0){ const w=shuffle(AL_W).slice(0,4), s=w.slice().sort((a,b)=>a.localeCompare(b,'fr')); return {kind:'tiles',parts:shuffle(s.map(cap)),answer:s.map(cap).join(' '),prompt:'Range ces mots dans l’<b>ordre alphabétique</b>. <small>(Regarde la 1re lettre.)</small>',vis:'',explain:`Ordre alphabétique : <b>${s.map(cap).join(' → ')}</b>.`,after:s.join(' · ')}; }
+  if(t===1){ const w=shuffle(AL_W).slice(0,4), s=w.slice().sort((a,b)=>a.localeCompare(b,'fr')), first=s[0]; const o=shuffle(w); return {kind:'mcq',prompt:'Quel mot est classé en <b>premier</b> dans l’ordre alphabétique ?',say:'',lang:'fr',options:o,correct:o.indexOf(first),explain:`La 1re lettre de « <b>${first}</b> » est la plus proche du début de l’alphabet (${[...new Set(w.map(x=>x[0].toUpperCase()))].sort().join(' · ')}).`,after:`1er : ${first}`}; }
+  if(t===2){ const [a,b,c]=pick(AL_P), x=shuffle([a,b,c]); const ans=a; return {kind:'mcq',prompt:'Ces mots commencent par la même lettre : regarde la <b>2e lettre</b>. Lequel est classé en premier ?',say:'',lang:'fr',options:x,correct:x.indexOf(ans),explain:`Si deux mots commencent par la même lettre, on regarde la 2e lettre (puis la 3e…) : « <b>${a}</b> » passe avant « ${b} ».`,after:`1er : ${a}`}; }
+  const L=[['Dormir',4],['Lire',12],['Respirer',18],['Vivre',22]], [w,r]=pick(L); const o=shuffle([4,12,18,22]).map(String);
+  return {kind:'mcq',prompt:`Quel est le <b>rang</b> de la lettre « <b>${w[0]}</b> » dans l’alphabet ? <small>(A = 1)</small>`,say:'',lang:'fr',options:o,correct:o.indexOf(String(r)),explain:`« ${w[0]} » est la ${r}e lettre : ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0,r).split('').join(' ')}.`,after:`${w[0]} = ${r}`};
+}
+const AN_S=[['Dimanche, Charlotte mangera une glace chocolatée chez sa mère.',[['mangera','verbe (futur)'],['Charlotte','sujet'],['une glace chocolatée','COD'],['Dimanche','CC de temps'],['chez sa mère','CC de lieu']]],
+ ['Tata aime le cinéma.',[['aime','verbe'],['Tata','sujet'],['le cinéma','COD']]],
+ ['Théo pense à elle.',[['pense','verbe'],['Théo','sujet'],['à elle','COI']]],
+ ['Le chat dort sur le canapé.',[['dort','verbe'],['Le chat','sujet'],['sur le canapé','CC de lieu']]],
+ ['Mon frère est grand.',[['est','verbe'],['Mon frère','sujet'],['grand','attribut du sujet']]]];
+function gmAnalyse(){
+  const [s,L]=pick(AN_S), i=rnd(L.length), [g,f]=L[i]; const all=['verbe','sujet','COD','COI','attribut du sujet','CC de lieu','CC de temps'];
+  const key=x=>x.replace(/ \(.*/,''); const ans=key(f); const pool=all.filter(x=>x!==ans); const o=shuffle([ans].concat(shuffle(pool).slice(0,3)));
+  const html=esc(s).replace(esc(g),'<u class="gm-t">'+esc(g)+'</u>');
+  return {kind:'mcq',vis:`<div class="gm-s">${html}</div>`,prompt:'Dans l’<b>analyse grammaticale</b>, quelle est la <b>fonction</b> du groupe souligné ?',say:s,lang:'fr',options:o,correct:o.indexOf(ans),explain:`« <b>${esc(g)}</b> » : ${esc(f)}. <small>On commence toujours par le verbe, puis le sujet, puis les compléments du verbe, puis les compléments de phrase.</small>`,after:`${g} : ${f}`,wide:true};
+}
 const GM_GEN={
  phrase:g=>Math.random()<.28?gmOrder(g):gmPhrase(g),
- ptype:g=>gmPtype(g), det:g=>gmDet(g), genre:g=>gmGenre(g), pron:g=>gmPron(g), homo:g=>gmHomo(g),
+ ptype:g=>gmPtype(g), gv6:()=>gmGV6(), cc:()=>gmCC(), cdn:()=>gmCDN(), forme:()=>gmForme(), ponct:()=>gmPonct(), alpha:()=>gmAlpha(), analyse:()=>gmAnalyse(), det:g=>gmDet(g), genre:g=>gmGenre(g), pron:g=>gmPron(g), homo:g=>gmHomo(g),
  nature:g=>g==='6H'&&Math.random()<.2?gmVarQ():gmNatQ(g),
  nom:g=>Math.random()<.3?gmNomType():gmFind(natBank('N'),'N','nom',g),
  adj:g=>gmFind(natBank('A'),'A','adjectif',g),
  verbe:g=>gmFind(natBank('V').filter(s=>s.split('/V').length===2),'V','verbe',g),
- gn:g=>gmGN(g), gs:g=>gmPhrase(g,2), gv:g=>gmPhrase(g,3), cp:g=>gmPhrase('6H',4),
+ gn:g=>gmGN(g), gs:g=>gmPhrase(g,2), gv:g=>g==='6H'&&Math.random()<.5?gmGV6():gmPhrase(g,3), cp:g=>gmPhrase('6H',4),
  conj:g=>g==='6H'&&Math.random()<.25?gmFind(CONJ_F,'C','conjonction',g):gmConjFill(g),
  pcomplexe:g=>gmPc(g),
  fonction:()=>gmFn(),
@@ -5034,8 +5106,10 @@ const GM_ACTS=[['phrase','📝 La phrase',['4H','6H'],'La phrase'],
  ['pcomplexe','🌳 Phrase simple · complexe',['6H'],'La phrase'],
  ['gn','🧱 Le groupe nominal (GN)',['4H','6H'],'Les groupes de la phrase'],
  ['gs','👤 Le groupe sujet (GS)',['4H','6H'],'Les groupes de la phrase'],
- ['gv','🎬 Le prédicat (groupe verbal)',['4H','6H'],'Les groupes de la phrase'],
- ['cp','🌿 Le complément de phrase',['6H'],'Les groupes de la phrase'],
+ ['gv','🎬 Le groupe verbal (GV) · prédicat',['4H','6H'],'Les groupes de la phrase'],
+ ['cp','🌿 Le complément de phrase (CP / CC)',['6H'],'Les groupes de la phrase'],
+ ['cc','📍 Les compléments circonstanciels (CC)',['6H'],'Les groupes de la phrase'],
+ ['cdn','🔗 Le complément du nom (CDN)',['6H'],'Les groupes de la phrase'],
  ['nature','🗂️ Tous les mots (vue d’ensemble)',['4H','6H'],'Les mots'],
  ['nom','🏷️ Le nom',['4H','6H'],'Les mots'],
  ['adj','🎨 L’adjectif',['4H','6H'],'Les mots'],
@@ -5049,7 +5123,11 @@ const GM_ACTS=[['phrase','📝 La phrase',['4H','6H'],'La phrase'],
  ['genre','👫 Genre, nombre, accords',['4H','6H'],'Fonctions et accords'],
  ['groupes','🏖️ Groupes de verbes (1er, 2e, 3e)',['6H'],'Les verbes'],
  ['temps','⏱️ Temps simples · composés',['6H'],'Les verbes'],
- ['homo','👯 a/à, et/est, on/ont…',['4H','6H'],'Orthographe']];
+ ['homo','👯 a/à, et/est, on/ont…',['4H','6H'],'Orthographe'],
+ ['forme','🚫 Phrases affirmatives, négatives, exclamatives',['6H'],'La phrase'],
+ ['ponct','✒️ La ponctuation',['6H'],'Orthographe'],
+ ['alpha','🔤 L’ordre alphabétique',['6H'],'Lexique'],
+ ['analyse','🔬 L’analyse grammaticale',['6H'],'Fonctions et accords']];
 const ch=(t,c)=>`<span class="gm-ch" style="--c:${c}">${t}</span>`;
 const exs=h=>`<div class="gm-ex">${h}</div>`;
 const blk=(t,b,c)=>`<div class="gm-b" style="--c:${c||'#fff8dc'}"><b>${(c||'#fff8dc')==='#fff8dc'&&!/^[^\w<«]/.test(t)?'📖 ':''}${t}</b>${b}</div>`;
@@ -5066,8 +5144,8 @@ function gmCard(act,g){
    blk('Un nom et les mots qui l’accompagnent','Le <b>nom</b> est le mot principal (le <b>noyau</b>).'+exs('<span class="k k-D">Le</span> <span class="k k-J">petit</span> <span class="k k-N">chat</span> · <span class="k k-D">mes</span> <span class="k k-N">amis</span>'),'#fff8dc')+`<div class="gm-3"><div style="--c:#cfe8ff"><b>déterminant</b>devant le nom<br><small>le, une, mes</small></div><div style="--c:#ffd6e5"><b>nom</b>le noyau<br><small>chat, amis</small></div><div style="--c:#ffe58a"><b>adjectif</b>facultatif<br><small>petit, noir</small></div></div>`+blk('💡 Astuce','Je peux le <b>remplacer par un pronom</b> : <i>le petit chat</i> → <i>il</i> · <i>mes amis</i> → <i>ils</i>.','#e9f2ff')+(h6?blk('📍 Dans la phrase','Un GN peut être <b>sujet</b>, <b>COD</b> ou faire partie d’un <b>complément</b>.','#fff'):''));
   if(act==='gs') return wrap('👤','Le groupe sujet (GS)',
    blk('Il dit de qui ou de quoi on parle','Pour le trouver : <b>« Qui est-ce qui … ? »</b>'+exs('<span class="k k-s">Mon frère</span> regarde un film. → Qui regarde ? <b>Mon frère</b>.'),'#fff8dc')+blk('🔎 Je le reconnais',`Je peux le remplacer par <b>il · elle · ils · elles</b>.<br>Il est souvent un <b>groupe nominal</b> (<i>mon frère</i>) ou un <b>pronom</b> (<i>elle</i>).<br>Le verbe s’accorde avec lui.`,'#e9f2ff')+(h6?blk('✏️ Encadre-le','C’est le groupe qui reste devant le verbe, même si on déplace le complément de phrase : <i>Hier, <span class="k k-s">Léa</span> jouait.</i>','#fff'):''));
-  if(act==='gv') return wrap('🎬','Le prédicat (groupe verbal)',
-   blk('Il dit ce que l’on dit du sujet','Il contient le <b>verbe</b> et les mots qui vont avec lui.'+exs('Mon frère <span class="k k-q">regarde un film</span>.'),'#fff8dc')+blk('🔎 Je le reconnais',`Pour le trouver : <b>« Que se passe-t-il ? »</b> ou <b>« Qu’est-ce qu’on dit du sujet ? »</b><br>Il ne peut <b>pas être supprimé</b> : sans lui, la phrase n’existe plus.`,'#e9f2ff')+(h6?blk('Dedans, on trouve',`${ch('le verbe','#ffc9c9')} ${ch('un COD · il mange <u>une pomme</u>','#cfe3fa')} ${ch('un COI · elle parle <u>à sa maîtresse</u>','#c5ecf1')} ${ch('un attribut · il est <u>grand</u>','#fbd0e1')}`,'#fff'):''));
+  if(act==='gv') return wrap('🎬','Le groupe verbal (GV) · prédicat',
+   blk('Il est obligatoire : sans verbe, la phrase n’est pas correcte','Il dit ce que l’on dit du sujet. Il contient <b>au minimum un verbe</b>, et parfois des <b>compléments du verbe</b>.'+exs('Le chien <span class="k k-q">aboie</span>. · Un visiteur <span class="k k-q">approche</span>. · Il <span class="k k-q">pleut</span>.')+'<small>Des compléments en plus : Tu <span class="k k-q">écris une lettre à ton cousin</span>.</small>'+exs('Mon frère <span class="k k-q">regarde un film</span>.'),'#fff8dc')+blk('🔎 Je le reconnais',`Pour le trouver : <b>« Que se passe-t-il ? »</b> ou <b>« Qu’est-ce qu’on dit du sujet ? »</b><br>Il ne peut <b>pas être supprimé</b> : sans lui, la phrase n’existe plus.`,'#e9f2ff')+(h6?blk('Dedans, on trouve',`${ch('le verbe','#ffc9c9')} ${ch('un COD · il mange <u>une pomme</u>','#cfe3fa')} ${ch('un COI · elle parle <u>à sa maîtresse</u>','#c5ecf1')} ${ch('un attribut · il est <u>grand</u>','#fbd0e1')}`,'#fff'):''));
   if(act==='cp') return wrap('🌿','Le complément de phrase',
    blk('Il donne un détail sur toute la phrase','Il répond à : <b>où ? quand ? comment ? pourquoi ?</b>'+exs('<span class="k k-e">Hier</span>, Pierre skie. · Pierre skie <span class="k k-e">aujourd’hui</span>.'),'#fff8dc')+blk('🔎 Je le reconnais',`Il est <b>facultatif</b> : je peux le <b>supprimer</b>, la phrase reste correcte.<br>Je peux le <b>déplacer</b> : <i>Pierre skie à Verbier</i> → <i>À Verbier, Pierre skie</i>.`,'#e4f8e4')+blk('🏷️ Son autre nom','Dans d’autres livres, on l’appelle aussi le <b>complément circonstanciel</b>, noté <b>CC</b>.','#fff'));
   if(act==='ptype') return wrap('❓','Types et formes de phrases',`<div class="gm-pt"><div style="--c:#e4f8e4"><span class="pt-h"><b>Déclarative</b><span class="pt-m">.</span></span><small>elle raconte</small><span class="pt-e">Léa lit un livre<u>.</u></span></div><div style="--c:#cfe8ff"><span class="pt-h"><b>Interrogative</b><span class="pt-m">?</span></span><small>elle demande</small><span class="pt-e">Où vas-tu&nbsp;<u>?</u></span></div><div style="--c:#ffe3ee"><span class="pt-h"><b>Exclamative</b><span class="pt-m">!</span></span><small>elle s’émerveille</small><span class="pt-e">Quel beau dessin&nbsp;<u>!</u></span></div><div style="--c:#fff0b8"><span class="pt-h"><b>Impérative</b><span class="pt-m">. !</span></span><small>elle ordonne</small><span class="pt-e">Range ta chambre<u>.</u><br>Ferme la porte&nbsp;<u>!</u></span></div></div>`+(h6?`<div class="gm-two"><div class="gm-b" style="--c:#e4f8e4"><b>Affirmative ✅</b>elle dit que oui${exs('Je mange du poisson.')}</div><div class="gm-b" style="--c:#ffe3ee"><b>Négative 🚫</b>la négation entoure le verbe${exs('Je <b>ne</b> mange <b>pas</b> de poisson.')}</div></div>`+blk('La négation',`${ch('ne … pas','#ffd9b3')} ${ch('ne … jamais','#ffd9b3')} ${ch('ne … rien','#ffd9b3')} ${ch('ne … plus','#ffd9b3')}`,'#fff'):''));
@@ -5076,7 +5154,7 @@ function gmCard(act,g){
   if(act==='pron') return wrap('🙋','Le pronom',blk('Le pronom remplace un groupe nominal','Il évite de répéter le nom.'+exs('<span class="k k-N">Léa</span> mange une pomme. → <span class="k k-R">Elle</span> mange une pomme.'),'#fff8dc')+`<div class="gm-pt rev"><div style="--c:#d9f2d1"><span class="pt-h"><b>un garçon, un animal</b><span class="pt-m">il</span></span></div><div style="--c:#d9f2d1"><span class="pt-h"><b>une fille, une chose</b><span class="pt-m">elle</span></span></div><div style="--c:#d9f2d1"><span class="pt-h"><b>plusieurs (ou garçons + filles)</b><span class="pt-m">ils</span></span></div><div style="--c:#d9f2d1"><span class="pt-h"><b>plusieurs filles</b><span class="pt-m">elles</span></span></div></div>`+(h6?blk('Aussi','<b>je, tu</b> : celui qui parle, celui à qui l’on parle. <b>nous</b> = moi + d’autres. <b>vous</b> = toi + d’autres.','#e9f2ff'):''));
   if(act==='homo') return wrap('👯','Les petits mots qui se ressemblent',`<div class="gm-3"><div style="--c:#e4f8e4"><b>a / à</b>« avait » → <b>a</b><br><small>Il a faim · à la piscine</small></div><div style="--c:#cfe8ff"><b>et / est</b>« était » → <b>est</b><br><small>Il est tard · Léa et Paul</small></div><div style="--c:#ffe58a"><b>ou / où</b>« ou bien » → <b>ou</b><br><small>thé ou café · Où vas-tu ?</small></div></div>`+(h6?`<div class="gm-3"><div style="--c:#ffd6e5"><b>on / ont</b>« avaient » → <b>ont</b><br><small>Ils ont faim · On joue</small></div><div style="--c:#e4d6fb"><b>son / sont</b>« étaient » → <b>sont</b><br><small>Ils sont là · son sac</small></div><div style="--c:#ffd9b3"><b>ce / se</b>« me » → <b>se</b><br><small>Il se lave · ce livre</small></div><div style="--c:#d9f2d1"><b>ces / ses</b>ses = les siens<br><small>ses jouets · ces oiseaux-là</small></div></div>`:''));
   if(act==='phrase') return wrap('📝','La phrase',h6
-   ?blk('Une phrase, c’est…','des mots <b>dans le bon ordre</b>, qui ont un <b>sens</b>, avec une <b>majuscule</b> au début et un <b>point</b> à la fin.','#fff8dc')+blk('2 groupes obligatoires',`${ch('groupe sujet (GS)','#ffe9a0')} ${ch('groupe verbal (GV) = le prédicat','#f3b6cd')}`+exs('<span class="k k-s">Mon frère</span> <span class="k k-q">regarde un film</span>.'),'#e9f2ff')+blk('1 groupe facultatif',`Le <b>complément de phrase</b> (groupe vert). On peut le supprimer ou le déplacer.`+exs('Pierre skie <span class="k k-e">aujourd’hui</span>.'),'#e4f8e4')
+   ?blk('Une phrase, c’est…','des mots <b>dans le bon ordre</b>, qui ont un <b>sens</b>, avec une <b>majuscule</b> au début et un <b>point</b> à la fin.','#fff8dc')+blk('2 groupes obligatoires',`${ch('groupe sujet (GS)','#ffe9a0')} ${ch('groupe verbal (GV) = le prédicat','#dee2e6')}`+exs('<span class="k k-s">Mon frère</span> <span class="k k-q">regarde un film</span>.'),'#e9f2ff')+blk('1 groupe facultatif',`Le <b>complément de phrase</b> (groupe vert). On peut le supprimer ou le déplacer.`+exs('Pierre skie <span class="k k-e">aujourd’hui</span>.'),'#e4f8e4')
    :blk('Une phrase, c’est…','des mots <b>dans le bon ordre</b> qui ont du <b>sens</b>.<br>Elle commence par une <b>majuscule</b> et finit par un <b>point</b>.','#fff8dc')+blk('Qui ? Que se passe-t-il ?',exs('<span class="k k-s">Mon frère</span> <span class="k k-q">regarde un film</span>.')+'<small>« Mon frère » dit <b>qui</b> : c’est le <b>sujet</b>. « regarde un film » dit <b>ce qui se passe</b> : c’est le <b>prédicat</b> (P).</small>','#e9f2ff'));
   if(act==='nature') return wrap('🗂️',h6?'Tous les mots : leur nature':'Les mots et leur nature',h6
    ?blk('La nature, c’est l’identité du mot','Elle <b>ne change pas</b>. Les mots sont <b>variables</b> (ils s’accordent) ou <b>invariables</b> (jamais de s).','#fff8dc')+blk('Variables',`${ch('déterminant · le, un, mes','#cfe8ff')} ${ch('nom · chat, amour','#ffd6e5')} ${ch('adjectif · grand, rapide','#ffe58a')} ${ch('pronom · il, nous','#d9f2d1')} ${ch('verbe · jouer, finir','#ffc9c9')}`,'#fff')+blk('Invariables 🛑',`${ch('adverbe · vite, ici','#ffd9b3')} ${ch('préposition · à, dans, pour','#c5f6fa')} ${ch('conjonction · mais, ou, et','#f3d9fa')}`,'#fff')
@@ -5096,6 +5174,19 @@ function gmCard(act,g){
    blk('Avec l’infinitif, on trouve le groupe','Il y a <b>3 groupes</b>.','#fff8dc')+`<div class="gm-3"><div style="--c:#dff4dc"><b>1er groupe</b>verbes en <b>-er</b><br>parler, chanter, jouer…<br><small>⚠️ sauf <b>aller</b> !</small></div><div style="--c:#dbeafb"><b>2ᵉ groupe</b>verbes en <b>-ir</b> qui font <b>-issant</b><br>finir, grandir, grossir…<br><small>en finiss<b>ant</b></small></div><div style="--c:#ffe8cc"><b>3ᵉ groupe</b>tous les autres<br><b>-ir</b> : partir, sortir, venir<br><b>-re</b> : prendre, dire, faire<br><b>-oir</b> : vouloir, pouvoir<br><small>en part<b>ant</b></small></div></div>`);
   if(act==='temps') return wrap('⏱️','Temps simples · temps composés',
    `<div class="gm-two"><div class="gm-b" style="--c:#f1f3f5"><b>Temps simple</b><span class="gm-big">1 mot</span>le verbe conjugué est seul${exs('nous <b>jouons</b><br>nous <b>jouerons</b><br>nous <b>jouions</b>')}</div><div class="gm-b" style="--c:#f1f3f5"><b>Temps composé</b><span class="gm-big">2 mots</span>auxiliaire + participe passé${exs('nous <b>avons joué</b><br>nous <b>aurons joué</b><br>nous <b>avions joué</b>')}</div></div>`+blk('Les temps que tu connais',`${ch('présent','#ffc9c9')} ${ch('imparfait','#dcd3fa')} ${ch('futur simple','#ffd8bf')} = <b>simples</b><br>${ch('passé composé','#cfe3fa')} = <b>composé</b>`,'#fff'));
+
+  if(act==='cc') return wrap('📍','Les compléments circonstanciels (CC)',
+   blk('Le CC donne un détail sur toute la phrase','Il est <b>facultatif</b> : on peut le <b>supprimer</b> et le <b>déplacer</b> (au début, au milieu ou à la fin).'+exs('Antoine court <span class="k k-e">dans le parc</span>. · <span class="k k-e">Dans le parc</span>, Antoine court.'),'#e4f8e4')+`<div class="gm-4"><div style="--c:#c9efd0"><b>📍 Lieu · CCL</b><small>où ?</small>dans le parc</div><div style="--c:#ffe3b3"><b>🕐 Temps · CCT</b><small>quand ?</small>tous les dimanches</div><div style="--c:#f7c6d9"><b>❓ Cause · CCC</b><small>pourquoi ?<br>à cause de quoi ?</small>pour garder la forme</div><div style="--c:#dcd3f7"><b>🎯 Manière · CCM</b><small>comment ?</small>rapidement</div></div>`+blk('Exemple complet','<span class="k k-e">Tous les midis</span> <span class="k k-e">à la cantine</span>, Tania râle <span class="k k-e">beaucoup</span>.<br><small>Le <b>CC de temps</b>, le <b>CC de lieu</b>, le <b>CC de manière</b>.</small>','#fff'));
+  if(act==='cdn') return wrap('🔗','Le complément du nom (CDN)',
+   blk('Il complète un nom','C’est un groupe de mots placé <b>après le nom</b>, introduit par une <b>préposition</b>.'+exs('le village <span class="k k-g">de mon enfance</span> · une machine <span class="k k-g">à coudre</span> · les écharpes <span class="k k-g">en laine</span>'),'#fff8dc')+blk('Les prépositions qui l’introduisent',`${ch('à','#ead7fb')} ${ch('dans','#ead7fb')} ${ch('par','#ead7fb')} ${ch('pour','#ead7fb')} ${ch('en','#ead7fb')} ${ch('vers','#ead7fb')} ${ch('avec','#ead7fb')} ${ch('de','#ead7fb')} ${ch('sans','#ead7fb')} ${ch('sous','#ead7fb')}`+exs('Mon cahier <span class="k k-g">de sciences</span> est dans mon cartable.<br>Certains livres <span class="k k-g">sans couverture</span>…'),'#fff')+blk('🔎 Je le reconnais','Il <b>complète un nom</b> (pas un verbe) et on ne peut pas le déplacer tout seul : <i>des croquettes <b>pour chat</b></i>.','#e9f2ff'));
+  if(act==='forme') return wrap('🚫','Formes de phrases',
+   `<div class="gm-3"><div style="--c:#fff0b8"><b>Affirmative</b>elle dit les choses telles qu’elles sont<br><small>Je vis toujours à Milan.</small></div><div style="--c:#cfe8ff"><b>Négative</b>la négation entoure le verbe<br><small>Mon chien <b>ne</b> mord <b>pas</b>.</small></div><div style="--c:#ffd6e5"><b>Exclamative</b>elle exprime une émotion<br><small>Que cette maison est charmante !</small></div></div>`+blk('La négation',`${ch('ne … pas','#ffd9b3')} ${ch('ne … jamais','#ffd9b3')} ${ch('ne … rien','#ffd9b3')} ${ch('ne … plus','#ffd9b3')} ${ch('ne … guère','#ffd9b3')}`,'#fff'));
+  if(act==='ponct') return wrap('✒️','La ponctuation',
+   blk('En fin de phrase','Les points marquent la fin. À l’oral, ils donnent le <b>ton</b> de la voix.'+`<div class="gm-4"><div style="--c:#e4f8e4"><b>.</b><small>ton neutre</small>Elle arrive.</div><div style="--c:#cfe8ff"><b>?</b><small>ton montant</small>Alors, elle arrive ?</div><div style="--c:#ffe3ee"><b>!</b><small>ton explosif</small>Super !</div><div style="--c:#fff0b8"><b>…</b><small>sollicite l’imagination</small>Personne ne sut…</div></div>`,'#fff8dc')+blk('Dans une phrase : la virgule ( , )','Elle <b>sépare les éléments d’une énumération</b> et <b>détache un groupe</b> en début de phrase.'+exs('Je range ma trousse<b>,</b> mes cahiers<b>,</b> ma pochette et mon agenda.<br>Ce matin<b>,</b> je range mon cartable.'),'#e9f2ff')+blk('Dans un dialogue',`${ch('deux points ( : ) · introduisent les paroles','#e4d6fb')} ${ch('guillemets (« ») · rapportent les paroles des personnages','#e4d6fb')} ${ch('tiret ( – ) · prise de parole d’un personnage','#e4d6fb')}`+exs('Luc et son père discutent :<br>« Où vas-tu, Papa ?<br>– Je vais à la bibliothèque. »'),'#fff'));
+  if(act==='alpha') return wrap('🔤','L’ordre alphabétique',
+   blk('L’alphabet : 26 lettres, dans un ordre précis','<b>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</b><br><small>Il faut le connaître par cœur.</small>','#fff8dc')+blk('Méthode en 3 étapes',`<b>1.</b> Repère la <b>première lettre</b> des mots à classer.<br><b>2.</b> Classe les mots selon leur première lettre : <i>C</i>hat, <i>F</i>relon, <i>C</i>ahier → C avant F.<br><b>3.</b> Si deux mots commencent par la même lettre, regarde la <b>2e lettre</b> (puis la 3e) : C<b>A</b>hier avant C<b>H</b>at.`+exs('<b>cahier · chat · frelon</b>'),'#e9f2ff')+blk('Les rangs','A = rang 1 · C = rang 3 · Z = rang 26','#fff'));
+  if(act==='analyse') return wrap('🔬','L’analyse grammaticale',
+   blk('Dans l’ordre !','<b>1.</b> Le <b>verbe</b> · <b>2.</b> le <b>sujet</b> · <b>3.</b> les <b>compléments du verbe</b> (COD, COI, attribut) · <b>4.</b> les <b>compléments de phrase</b> (CC) · <b>5.</b> la <b>nature</b> de chaque mot.','#fff8dc')+blk('Nature et fonction','La <b>nature</b> (déterminant, nom, adjectif, pronom, verbe, adverbe, préposition, conjonction) ne change pas. La <b>fonction</b> (sujet, COD, COI, CC, attribut, épithète, CDN) change selon la phrase.','#e9f2ff')+exs('Dimanche<sub>CC temps</sub>, Charlotte<sub>sujet</sub> mangera<sub>verbe</sub> une glace chocolatée<sub>COD</sub> chez sa mère<sub>CC lieu</sub>.'));
   return '';
 }
 function genGram(g,act){ const gg=g==='6H'?'6H':'4H'; const ok=GM_ACTS.filter(a=>a[2].includes(gg)).map(a=>a[0]); const a=act&&ok.includes(act)?act:pick(ok); const q=GM_GEN[a](gg); if(q.options&&q.options.some(o=>o.length>12)) q.wide=true; return q; }
@@ -5257,17 +5348,50 @@ const TXT={
   '(s (g Marie/N)) a/p (o (g une/y sœur/N)) et (s elle) est/p (t heureuse/Jx).',
   '(s (g Mes/x parents/N)) ont/p (o (g un jardin/N)) et (s on) joue/p (e dehors).',
   '(s (g Ses/x chaussures/N)) sont/p (t neuves/Jx).',
-  '(s (g Son père/N)) va/p (e à (g Sion/N)) (e (g chaque lundi/N)).']
+  '(s (g Son père/N)) va/p (e à (g Sion/N)) (e (g chaque lundi/N)).',
+  '(s (g Le chien/N)) aboie/p.',
+  '(s (g Un visiteur/N)) approche/p.',
+  '(s Tu) écris/p (o (g une/y lettre/N)).',
+  '(s Tu) écris/p (o (g une/y lettre/N)) (k à (g ton cousin/N)).',
+  '(s Il) pleut/p.',
+  '(s (g Mon frère/N)) dort/p (e (m profondément/B)).',
+  '(s Léa/N) range/p (o (g sa/y chambre/N)).',
+  '(s Antoine/N) court/p (e (l dans (g le parc/N))).',
+  '(s Antoine/N) court/p (e (T (g tous/Dx les dimanches/N))).',
+  '(s Antoine/N) court/p (e (Q pour garder/n (g la/y forme/N))).',
+  '(s Antoine/N) court/p (e (m rapidement/B)).',
+  '(e (T (g Tous/Dx les midis/N))) (e (l à (g la/y cantine/N))), (s Tania/N) râle/p (e (m beaucoup/B)).',
+  '(e (T (g Le jeudi/N))), (s je) travaille/p (e (m régulièrement/B)) (e (l à Paris/N)).',
+  '(e (T Hier,)) (s Léa/N) a/c joué/c (e (l dehors)).',
+  '(s (g Les/x enfants/N)) restent/p (e (l dans (g la/y maison/N))) (e (Q à cause/N de (g la/y pluie/N))).',
+  '(s (g Le chat/N)) dort/p (e (l sur (g le canapé/N))) (e (T toute/Dy la nuit/N)).',
+  '(e (T Demain,)) (s nous) irons/u (e (l à (g la/y montagne/N))).',
+  '(s Il) ouvre/p (o (g la/y porte/N)) (e (m avec précaution/N)).',
+  '(s (g Mes/x parents/N)) mangent/p (e (T à midi/N)) (e (l à (g la/y maison/N))).',
+  '(s Elle) pleure/p (e (Q à cause/N de (g la/y douleur/N))).',
+  '(e (T Ce soir/N,)) (s je) mange/p (e (l chez (g ma/y grand-mère/N))).',
+  '(s (g Mon cahier/N (d de sciences/N))) est/p (e (l dans (g mon cartable/N))).',
+  '(s (g Certains/Dx livres/N (d sans couverture/N))) sont/p (t abîmés/Jx).',
+  '(s Elle) aime/p (o (g le village/N (d de (g mon enfance/N)))).',
+  '(s (g Cette machine/N (d à coudre/n))) est/p (t vieille/J).',
+  '(s Léa/N) porte/p (o (g une/y écharpe/N (d en laine/N))).',
+  '(s Nous) achetons/p (o (g des/x croquettes/N (d pour chat/N))).',
+  '(s Il) mange/p (o (g un grand/J pot/N (d de crème/N))).',
+  '(s (g Les/x belles/Jx tasses/N (d à café/N))) sont/p (e (l sur (g la/y table/N))).',
+  '(s Elle) lit/p (o (g une/y histoire/N (d sans fin/N))).',
+  '(s (g Les/x gants/N (d de (g ma/y tante/N)))) sont/p (e (l dans (g le tiroir/N))).',
+  '(s Papa/N) range/p (o (g ses/x outils/N (d de jardin/N))).',
+  '(s Nous) rangeons/p (o (g quelques/Dx petits/Jx sacs/N (d en plastique/N))).']
 };
 const LEX={D:'le la l’ les un une des du mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs ce cet cette ces chaque trois deux quatre cinq plusieurs',
  R:'je j’ tu il elle on nous vous ils elles me m’ moi se s’ lui eux c’',
- B:'hier aujourd’hui demain maintenant avant autrefois bientôt toujours souvent jamais déjà aussi très trop beaucoup peu bien mal vite doucement dehors ici longtemps tôt tard encore parfois enfin soudain partout fort ensemble',
+ B:'ne n’ pas rien plus guère hier aujourd’hui demain maintenant avant autrefois bientôt toujours souvent jamais déjà aussi très trop beaucoup peu bien mal vite doucement dehors ici longtemps tôt tard encore parfois enfin soudain partout fort ensemble',
  P:'à de d’ dans sur sous avec sans pour par en vers chez devant derrière après pendant depuis',
  C:'et ou mais car donc or ni'};
 const LMAP={}; Object.keys(LEX).forEach(k=>LEX[k].split(' ').forEach(w=>LMAP[w]=k));
 const MISSING=[];
 const HMAP={'a':'A','à':'Z','et':'F','est':'E','on':'O','ont':'H','son':'U','sont':'W'};
-const G3=new Set(('va vais vas allons allez vont allait allaient irai iras ira irons irez iront est sont était étaient sera seras serons serez seront suis es sommes êtes a as ont avons avez avait avaient aura auront fait fais faisons faites font faisait faisaient fera feras feront dort dors dormons dormez dorment dormait lit lis lisons lisez lisent lisait vient viens viennent venait viendra viendront reviendront devient deviennent devenait veut veux voulons voulez veulent voulait voudra peut peux pouvons pouvez peuvent pouvait dois doit devons devez doivent devait prends prend prenons prenez prennent prenait pars part partons partez partent partait partira partiront sort sors sortons sortent ouvre ouvres ouvrons ouvrez ouvrent ouvrait offre offrons offrent court cours courons courez courent cueille cueilles cueillons cueillez cueillent pleut pleuvait pleuvra rit ris rions riez rient riaient riait écrit écris écrivons écrivez écrivent écrivait boit bois buvons buvez boivent voit vois voyons voyez voient voyait dit dis disons dites disent met mets mettons mettez mettent sait sais savons savez savent construit construis construisons construisent tient tiens tenons tiennent attend attends attendons attendent entend entends entendons entendent perd perds perdons perdent répond réponds répondons répondent').split(' '));
+const G3=new Set(('écris écrivent va vais vas allons allez vont allait allaient irai iras ira irons irez iront est sont était étaient sera seras serons serez seront suis es sommes êtes a as ont avons avez avait avaient aura auront fait fais faisons faites font faisait faisaient fera feras feront dort dors dormons dormez dorment dormait lit lis lisons lisez lisent lisait vient viens viennent venait viendra viendront reviendront devient deviennent devenait veut veux voulons voulez veulent voulait voudra peut peux pouvons pouvez peuvent pouvait dois doit devons devez doivent devait prends prend prenons prenez prennent prenait pars part partons partez partent partait partira partiront sort sors sortons sortent ouvre ouvres ouvrons ouvrez ouvrent ouvrait offre offrons offrent court cours courons courez courent cueille cueilles cueillons cueillez cueillent pleut pleuvait pleuvra rit ris rions riez rient riaient riait écrit écris écrivons écrivez écrivent écrivait boit bois buvons buvez boivent voit vois voyons voyez voient voyait dit dis disons dites disent met mets mettons mettez mettent sait sais savons savez savent construit construis construisons construisent tient tiens tenons tiennent attend attends attendons attendent entend entends entendons entendent perd perds perdons perdent répond réponds répondons répondent').split(' '));
 const G2=new Set('finis finit finissons finissez finissent finissait grandis grandit grandissent choisis choisit choisissons choisissent remplit remplissent réussit réussis réussissent obéis obéit obéissons obéissez obéissent obéissait ralentit applaudit applaudissent'.split(' '));
 const PP3=new Set('perdu répondu cueilli parti partie partis parties offert fait dit pris mis vu venu venue venus venues entendu attendu écrit su dû pu voulu bu couru ouvert'.split(' ')), PP2=new Set('fini finie finis choisi choisie obéi grandi réussi rempli'.split(' '));
 const AUXV=new Set('a as ont avons avez est es sont sommes êtes ai suis'.split(' '));
@@ -5310,13 +5434,18 @@ const CR={
  u:['Futur','#e8590c','Le futur dit ce qui arrivera <b>demain</b>. Il a toujours un <b>R</b> avant la fin : je chanterai, nous irons.'],
  c:['Passé composé','#1c7ed6','<b>avoir</b> ou <b>être</b> + participe passé : il a mangé, elle est partie. Colorie les <b>deux mots</b>.'],
  n:['Infinitif','#2f9e44','Le verbe qui <b>ne change pas</b> : -er, -ir, -re. Il suit souvent un autre verbe ou « à » : il aime <i>dormir</i>.'],
- q:['Prédicat (P)','#c2255c','Le <b>prédicat</b> (le groupe verbal, GV), c’est <b>tout ce qu’on dit du sujet</b> : le <b>verbe</b> et les mots qui vont avec lui (COD, COI, attribut). Entoure-les ensemble. Le complément de phrase (CP) n’en fait pas partie.'],
+ q:['Groupe verbal (GV) · prédicat','#6c757d','Le <b>groupe verbal</b> (GV, ou <b>prédicat</b>) est <b>obligatoire</b> : sans verbe, la phrase n’est pas correcte. Il contient au minimum <b>un verbe</b>, et parfois des <b>compléments du verbe</b> (COD, COI, attribut). Entoure-les ensemble, en gris. Le complément de phrase n’en fait pas partie.'],
  s:['Sujet (S)','#e0a800','Demande : « <b>Qui est-ce qui</b> + le verbe ? ». Entoure <b>tous les mots</b> du groupe sujet (les petits mots et le nom).'],
  g:['GN (groupe nominal)','#5f3dc4','Le <b>groupe nominal</b> (GN) : un déterminant + un nom (+ un adjectif) : <i>le petit chat</i>. Un trait au-dessus de chaque mot du GN.'],
  o:['COD','#1971c2','Le <b>COD</b> répond à « <b>quoi ?</b> / <b>qui ?</b> » juste après le verbe, <b>sans préposition</b> : il mange <i>une pomme</i>.'],
  k:['COI','#0b7285','Le <b>COI</b> est introduit par une préposition (<b>à, de</b>) : elle parle <i>à sa maîtresse</i>. Entoure aussi la préposition.'],
  t:['Attribut du sujet','#d6336c','L’<b>attribut du sujet</b> suit un verbe d’état (être, sembler, devenir) et décrit le sujet : il est <i>grand</i>.'],
- e:['CP · complément de phrase (vert)','#2f9e44','Le <b>complément de phrase</b> donne un détail : <b>où ? quand ? comment ?</b> On peut le supprimer ou le déplacer. Entoure aussi la préposition.'],
+ e:['CP / CC · complément de phrase (vert)','#2f9e44','Le <b>complément de phrase</b> (CP, aussi appelé <b>complément circonstanciel</b>, CC) donne un détail : <b>où ? quand ? comment ? pourquoi ?</b> On peut le <b>supprimer</b> ou le <b>déplacer</b> (début, milieu ou fin). Entoure aussi la préposition.'],
+ l:['CC de lieu (CCL)','#2b8a3e','Le <b>CC de lieu</b> répond à <b>où ?</b> : Antoine court <i>dans le parc</i>. On peut le supprimer ou le déplacer.'],
+ T:['CC de temps (CCT)','#f08c00','Le <b>CC de temps</b> répond à <b>quand ?</b> : Antoine court <i>tous les dimanches</i>.'],
+ Q:['CC de cause (CCC)','#c2255c','Le <b>CC de cause</b> répond à <b>pourquoi ?</b> ou <b>à cause de quoi ?</b> : Antoine court <i>pour garder la forme</i>.'],
+ m:['CC de manière (CCM)','#7048e8','Le <b>CC de manière</b> répond à <b>comment ?</b> : Antoine court <i>rapidement</i>.'],
+ d:['Complément du nom (CDN)','#9c36b5','Le <b>complément du nom</b> (CDN) <b>complète un nom</b>. Il est introduit par une <b>préposition</b> (à, de, en, pour, sans, avec, dans, par, vers, sous) : le village <i>de mon enfance</i>, une machine <i>à coudre</i>, une écharpe <i>en laine</i>.'],
  x:['Accords','#37b24d','Colorie les <b>déterminants</b> et <b>adjectifs</b> qui portent la marque du pluriel ou du féminin (<b>-s, -x, -e</b>) : les, des, mes, rouges, petite.'],
  D:['Déterminant (Dét.)','#74c0fc','Il précise le nom : <b>le, la, un, des, mon, ce…</b>'],
  N:['Nom (N)','#f783ac','Il désigne une personne, un animal, une chose, un lieu. On peut mettre <b>un / une</b> devant.'],
@@ -5352,7 +5481,7 @@ const MODES={
  '6H':[
   ['Les verbes (V) et leur temps','Trouve les <b>verbes (V)</b> et colorie-les selon leur <b>temps</b>.',['p','i','u','c','n']],
   ['Le sujet (S) et le verbe (V)','<b>Qui fait l’action ?</b> Entoure le <b>sujet (S)</b>, puis souligne le <b>verbe (V)</b>.',['s','v']],
-  ['La phrase : sujet (S), prédicat (P), complément de phrase (CP)','Trouve les <b>3 blocs</b> de la phrase : le <b>sujet (S)</b>, le <b>prédicat (P)</b> (le verbe et ce qui va avec) et le <b>complément de phrase (CP)</b>.',['s','q','e']],
+  ['La phrase : sujet (S), groupe verbal (GV), complément de phrase (CC)','Trouve les <b>3 blocs</b> de la phrase : le <b>sujet (S)</b>, le <b>groupe verbal (GV)</b> (le verbe et ce qui va avec, aussi appelé <b>prédicat</b>) et le <b>complément de phrase (CP ou CC)</b>.',['s','q','e']],
   ['La nature des mots','Donne la <b>nature</b> de chaque mot : déterminant, nom, adjectif, pronom, verbe, adverbe, préposition, conjonction.',['D','N','J','R','V','B','P','C']],
   ['Les accords (-s, -x, -e)','Trouve les mots qui portent la <b>marque d’un accord</b> (-s, -x, -e).',['x']],
   ['La fonction des mots : S, V, COD, COI, CP','Cherche le <b>sujet (S)</b>, le <b>verbe (V)</b>, l’<b>attribut</b> et les <b>compléments</b> : <b>COD</b>, <b>COI</b>, <b>CP</b>.',['s','v','o','k','t','e']],
@@ -5363,12 +5492,15 @@ const MODES={
   ['Les compléments : COD, COI, attribut','Après le verbe, trouve le <b>COD</b> (quoi ? qui ?), le <b>COI</b> (à / de) et l’<b>attribut</b> du sujet.',['o','k','t']],
   ['Les groupes de verbes (1er, 2e, 3e)','Trouve chaque <b>verbe</b> et colorie-le selon son <b>groupe</b> : 1er (-er), 2e (-ir / -issons), 3e (les autres).',['1','2','3']],
   ['Homophones : a / à · et / est','Choisis la bonne couleur : <b>a</b> (avoir) ou <b>à</b> (préposition) ; <b>et</b> (conjonction) ou <b>est</b> (être).',['A','Z','F','E']],
-  ['Homophones : on / ont · son / sont','Choisis la bonne couleur : <b>on</b> (pronom) ou <b>ont</b> (avoir) ; <b>son</b> (déterminant) ou <b>sont</b> (être).',['O','H','U','W']]]
+  ['Homophones : on / ont · son / sont','Choisis la bonne couleur : <b>on</b> (pronom) ou <b>ont</b> (avoir) ; <b>son</b> (déterminant) ou <b>sont</b> (être).',['O','H','U','W']],
+  ['Le groupe verbal (GV)','Le <b>groupe verbal (GV)</b> est <b>obligatoire</b> : il contient le <b>verbe</b> et ses compléments. Entoure le <b>GV</b> en gris, puis souligne le <b>verbe (V)</b>.',['q','v']],
+  ['Les compléments circonstanciels (CC)','Trouve les <b>CC</b> (compléments de phrase) et dis ce qu’ils expriment : <b>lieu</b> (où ?), <b>temps</b> (quand ?), <b>cause</b> (pourquoi ?), <b>manière</b> (comment ?).',['l','T','Q','m']],
+  ['Le complément du nom (CDN)','Trouve le <b>complément du nom</b> : un groupe de mots introduit par une <b>préposition</b> qui complète un nom. Entoure aussi la préposition.',['d']]]
 };
-const EXR={s:'<i>Mon frère</i> regarde un film.',q:'Mon frère <i>regarde un film</i>.',e:'<i>Hier,</i> il mangeait. · Il joue <i>dans le jardin</i>.',o:'Il mange <i>une pomme</i>.',k:'Elle parle <i>à sa maîtresse</i>.',t:'Il est <i>grand</i>.',v:'Le chat <i>dort</i>.',p:'Il <i>joue</i>.',i:'Il <i>jouait</i>.',u:'Il <i>jouera</i>.',c:'Il <i>a joué</i>.',n:'Il aime <i>dormir</i>.',D:'<i>Le</i> chat dort.',N:'Le <i>chat</i> dort.',J:'Le chat <i>noir</i> dort.',R:'<i>Il</i> dort.',B:'Il dort <i>bien</i>.',P:'Il dort <i>dans</i> le lit.',C:'Léa <i>et</i> Paul.',g:'<i>Le petit chat</i> dort.',x:'des chat<i>s</i> noir<i>s</i>',1:'<i>chanter</i>, <i>jouer</i>, <i>manger</i>',2:'<i>finir</i> → nous <i>finissons</i>',3:'<i>aller</i>, <i>faire</i>, <i>dormir</i>, <i>prendre</i>',A:'Il <i>a</i> faim.',Z:'Il va <i>à</i> l’école.',F:'Léa <i>et</i> Paul.',E:'Il <i>est</i> grand.',O:'<i>On</i> mange.',H:'Ils <i>ont</i> faim.',U:'<i>Son</i> chat dort.',W:'Ils <i>sont</i> grands.'};
+const EXR={s:'<i>Mon frère</i> regarde un film.',q:'Mon frère <i>regarde un film</i>.',e:'<i>Hier,</i> il mangeait. · Il joue <i>dans le jardin</i>.',o:'Il mange <i>une pomme</i>.',k:'Elle parle <i>à sa maîtresse</i>.',t:'Il est <i>grand</i>.',v:'Le chat <i>dort</i>.',p:'Il <i>joue</i>.',i:'Il <i>jouait</i>.',u:'Il <i>jouera</i>.',c:'Il <i>a joué</i>.',n:'Il aime <i>dormir</i>.',D:'<i>Le</i> chat dort.',N:'Le <i>chat</i> dort.',J:'Le chat <i>noir</i> dort.',R:'<i>Il</i> dort.',B:'Il dort <i>bien</i>.',P:'Il dort <i>dans</i> le lit.',C:'Léa <i>et</i> Paul.',g:'<i>Le petit chat</i> dort.',x:'des chat<i>s</i> noir<i>s</i>',1:'<i>chanter</i>, <i>jouer</i>, <i>manger</i>',2:'<i>finir</i> → nous <i>finissons</i>',3:'<i>aller</i>, <i>faire</i>, <i>dormir</i>, <i>prendre</i>',A:'Il <i>a</i> faim.',Z:'Il va <i>à</i> l’école.',F:'Léa <i>et</i> Paul.',E:'Il <i>est</i> grand.',O:'<i>On</i> mange.',H:'Ils <i>ont</i> faim.',U:'<i>Son</i> chat dort.',W:'Ils <i>sont</i> grands.',l:'Il court <i>dans le parc</i>.',T:'Il court <i>tous les dimanches</i>.',Q:'Il court <i>pour garder la forme</i>.',m:'Il court <i>rapidement</i>.',d:'le village <i>de mon enfance</i>'};
 const RGRP={'4H':[['Les blocs de la phrase',['s','q']],['La nature des mots',['D','N','J','R','B','P','C']],['Le groupe nominal',['g']],['Le verbe',['v']],['Les homophones',['A','Z','F','E','O','H','U','W']]],
- '6H':[['Les blocs de la phrase',['s','q','e']],['La nature des mots',['D','N','J','R','B','P','C']],['Les groupes et accords',['g','x']],['Les compléments',['o','k','t']],['Le verbe et son temps',['v','p','i','u','c','n']],['Les groupes de verbes',['1','2','3']],['Les homophones',['A','Z','F','E','O','H','U','W']]]};
-const SHORT={'4H':['Les verbes','Sujet · verbe','Sujet · prédicat','Nature des mots','Groupe nominal (GN)','Dét. · nom · adj.','Petits mots','a/à · et/est','on/ont · son/sont'],'6H':['Verbes et temps','Sujet · verbe','Sujet · prédicat · CP','Nature des mots','Accords','Fonctions (COD, COI…)','Tout','Groupe nominal (GN)','Dét. · nom · adj.','Petits mots','COD · COI · attribut','Groupes de verbes','a/à · et/est','on/ont · son/sont']};
+ '6H':[['Les blocs de la phrase',['s','q','e']],['La nature des mots',['D','N','J','R','B','P','C']],['Les groupes et accords',['g','d','x']],['Les compléments du verbe',['o','k','t']],['Les compléments circonstanciels',['l','T','Q','m']],['Le verbe et son temps',['v','p','i','u','c','n']],['Les groupes de verbes',['1','2','3']],['Les homophones',['A','Z','F','E','O','H','U','W']]]};
+const SHORT={'4H':['Les verbes','Sujet · verbe','Sujet · prédicat','Nature des mots','Groupe nominal (GN)','Dét. · nom · adj.','Petits mots','a/à · et/est','on/ont · son/sont'],'6H':['Verbes et temps','Sujet · verbe','Sujet · GV · CC','Nature des mots','Accords','Fonctions (COD, COI…)','Tout','Groupe nominal (GN)','Dét. · nom · adj.','Petits mots','COD · COI · attribut','Groupes de verbes','a/à · et/est','on/ont · son/sont','Groupe verbal (GV)','CC : lieu · temps…','Complément du nom']};
 const METH={
  '4H':[
   ['Lis la phrase en entier.','Ajoute <b>« hier »</b> ou <b>« demain »</b> au début.','Le mot qui <b>change</b>, c’est le <b>verbe</b>.','Ex. : Le chat <u>dort</u> → Hier, le chat <u>dormait</u>.'],
@@ -5383,7 +5515,7 @@ const METH={
  '6H':[
   ['Trouve le <b>verbe</b> avec « hier / demain ».','Regarde <b>quand</b> ça se passe : maintenant → <b>présent</b>, avant → <b>imparfait</b> (-ait, -aient), demain → <b>futur</b> (r).','<b>avoir / être + participe</b> = passé composé (2 mots). Verbe qui ne change pas (-er, -ir, -re) = infinitif.'],
   ['Trouve le <b>verbe</b> (il change avec hier / demain).','Demande : <b>« Qui est-ce qui + verbe ? »</b>','La réponse, c’est le <b>sujet</b> : entoure tous ses mots.','Ex. : Qui est-ce qui joue ? → <b>Mes amis</b>.'],
-  ['<b>Verbe</b>, puis <b>sujet</b> : « Qui est-ce qui + verbe ? ».','Le <b>CP</b> (vert) répond à <b>où ? quand ? comment ?</b> On peut le <b>supprimer</b> ou le <b>déplacer</b> : la phrase reste juste.','Le <b>prédicat</b>, c’est ce qui reste avec le sujet : le <b>verbe</b> et ce qui va avec lui.','Ex. : [Hier,] [il] [mangeait trois gâteaux].'],
+  ['<b>Verbe</b>, puis <b>sujet</b> : « Qui est-ce qui + verbe ? ».','Le <b>CP / CC</b> (vert) répond à <b>où ? quand ? comment ? pourquoi ?</b> On peut le <b>supprimer</b> ou le <b>déplacer</b> : la phrase reste juste.','Le <b>GV</b> (gris), c’est ce qui reste avec le sujet : le <b>verbe</b> et ce qui va avec lui.','Ex. : [Hier,] [il] [mangeait trois gâteaux].'],
   ['Un mot à la fois.','<b>Variables</b> : déterminant, nom, adjectif, pronom, verbe. <b>Invariables</b> : adverbe, préposition, conjonction (jamais de -s).','Astuce : <b>un / une</b> devant → nom ; <b>hier / demain</b> → verbe ; remplace par <b>il / elle</b> → pronom ou GN.'],
   ['Cherche les mots du <b>groupe nominal</b> (déterminant, nom, adjectif).','Au pluriel : <b>-s / -x</b>. Au féminin : <b>-e</b>.','Colorie les mots qui <b>portent la marque</b> de l’accord.'],
   ['Verbe → sujet → compléments.','<b>COD</b> : « quoi ? / qui ? » sans préposition. <b>COI</b> : après <b>à / de</b>.','<b>Attribut</b> : après être / sembler, décrit le sujet. <b>CP</b> : où ? quand ? comment ? (on peut le supprimer).'],
@@ -5394,9 +5526,12 @@ const METH={
   ['<b>Verbe</b> d’abord. <b>COD</b> : « quoi ? / qui ? » sans préposition. <b>COI</b> : après <b>à</b> ou <b>de</b>.','<b>Attribut</b> : après être, sembler, devenir, rester : il décrit le sujet.'],
   ['Trouve le <b>verbe</b> et pense à son <b>infinitif</b>.','<b>1er groupe</b> : -er (chanter). <b>2e groupe</b> : -ir et « nous -issons » (finir). <b>3e groupe</b> : tous les autres (aller, faire, dormir…).','Au passé composé : colorie les <b>deux mots</b> avec la couleur du groupe du <b>verbe</b> (mangé → manger = 1er).'],
   ['Regarde le mot dans la phrase et essaie de le remplacer.','<b>a</b> → « avait » ; <b>à</b> → impossible. <b>et</b> → « et puis » ; <b>est</b> → « était ».'],
-  ['Regarde le mot dans la phrase et essaie de le remplacer.','<b>on</b> → « il » ; <b>ont</b> → « avaient ». <b>son</b> → « mon » ; <b>sont</b> → « étaient ».']]
+  ['Regarde le mot dans la phrase et essaie de le remplacer.','<b>on</b> → « il » ; <b>ont</b> → « avaient ». <b>son</b> → « mon » ; <b>sont</b> → « étaient ».'],
+  ['Trouve le <b>verbe</b> (hier / demain) : sans verbe, pas de phrase !','Le <b>GV</b> = le verbe + les <b>compléments du verbe</b> (COD, COI, attribut). Certains verbes n’ont rien après (Il <u>pleut</u>).','Le <b>sujet</b> et le <b>complément de phrase</b> n’en font pas partie.','Ex. : [Tu] [<u>écris</u> une lettre à ton cousin].'],
+  ['Trouve le <b>verbe</b> et le <b>sujet</b>, puis cherche ce qu’on peut <b>supprimer</b> ou <b>déplacer</b> : c’est un CC.','<b>où ?</b> → lieu · <b>quand ?</b> → temps · <b>pourquoi ?</b> → cause · <b>comment ?</b> → manière.','Un CC peut être au <b>début</b>, au <b>milieu</b> ou à la <b>fin</b> de la phrase.'],
+  ['Cherche un <b>nom</b>, puis regarde juste après : y a-t-il une <b>préposition</b> (à, de, en, pour, sans, avec…) ?','Le groupe qui <b>complète le nom</b> est le CDN. Entoure-le avec sa préposition.','Ex. : le village <u>de mon enfance</u> · une machine <u>à coudre</u>.']]
 };
-const BOX=['s','q','o','k','t','e'], isBX=x=>BOX.includes(x)||(x==='g'&&act().length===1), TEN=['p','i','u','c','n','v','1','2','3'], NAT=['D','N','J','R','B','P','C','V'], HOM=['A','Z','F','E','O','H','U','W'];
+const BOX=['s','q','o','k','t','e','l','T','Q','m','d'], isBX=x=>BOX.includes(x)||(x==='g'&&act().length===1), TEN=['p','i','u','c','n','v','1','2','3'], NAT=['D','N','J','R','B','P','C','V'], HOM=['A','Z','F','E','O','H','U','W'];
 const EXP=(t,x)=>x==='v'?/[piuc]/.test(t.c):t.c.includes(x);
 const PT={}; Object.keys(TXT).forEach(g=>{ PT[g]=[]; TXT[g].forEach(tx=>{ let cur=[]; PARSE(tx).forEach(t=>{ cur.push(t); if(/[.!?]/.test(t.p)){ PT[g].push(cur); cur=[]; } }); if(cur.length) PT[g].push(cur); }); });
 const S={g:'6H',lv:0,cur:null,ti:-1,toks:[],marks:[],done:false};
@@ -5447,7 +5582,7 @@ function paintRules(){ const A=act(); $('txRp').innerHTML=RGRP[S.g].map(([t,l])=
 function paintAll(keep){
   const M=MODES[S.g][S.lv];
   $('txG').innerHTML=segH([['4H','4H'],['6H','6H']],S.g);
-    { const GR={'4H':[['📝 La phrase',[1,2]],['🏷️ Les mots',[3,5,6]],['🧱 Le groupe nominal',[4]],['⏱️ Le verbe',[0]],['👯 Les homophones',[7,8]]],'6H':[['📝 La phrase',[1,2]],['🏷️ Les mots',[3,8,9]],['🧱 Les groupes',[7,4]],['🚂 Les fonctions',[10,5,6]],['⏱️ Le verbe',[0,11]],['👯 Les homophones',[12,13]]]}[S.g];
+    { const GR={'4H':[['📝 La phrase',[1,2]],['🏷️ Les mots',[3,5,6]],['🧱 Le groupe nominal',[4]],['⏱️ Le verbe',[0]],['👯 Les homophones',[7,8]]],'6H':[['📝 La phrase',[1,2]],['🏷️ Les mots',[3,8,9]],['🧱 Les groupes',[7,14,16,4]],['🚂 Les fonctions',[10,15,5,6]],['⏱️ Le verbe',[0,11]],['👯 Les homophones',[12,13]]]}[S.g];
       $('txL').innerHTML=GR.map(([t,ix])=>`<div class="gk-grp"><div class="gk-gl">${t}</div><div class="gk-row">${ix.map(i=>`<button data-i="${i}" aria-pressed="${i===S.lv}">${SHORT[S.g][i]}</button>`).join('')}</div></div>`).join(''); }
   $('txO').innerHTML='🎯 <b>Ton défi :</b> '+M[1]+'<ol class="cx-meth">'+METH[S.g][S.lv].map(x=>'<li>'+x+'</li>').join('')+'</ol>';
   const A=act(); if(!A.includes(S.cur)) S.cur=A[0];
@@ -5471,7 +5606,7 @@ $('txR').onclick=()=>{ S.marks=S.toks.map(()=>[]); S.done=false; S.revealed=fals
 $('txN').onclick=()=>{ newText(); paintAll(); };
 const plain=()=>S.toks.map((t,k)=>t.w+t.p+sp(k)).join('');
 $('txS').onclick=()=>say(plain(),'fr');
-const NAME={s:'le sujet',q:'le prédicat',e:'un complément de phrase (CP)',o:'un COD',k:'un COI',t:'un attribut',v:'le verbe',p:'un verbe au présent',i:'un verbe à l’imparfait',u:'un verbe au futur',c:'un verbe au passé composé',n:'un infinitif',1:'un verbe du 1er groupe',2:'un verbe du 2e groupe',3:'un verbe du 3e groupe',A:'« a » (verbe avoir)',Z:'« à » (préposition)',F:'« et » (conjonction)',E:'« est » (verbe être)',O:'« on » (pronom)',H:'« ont » (verbe avoir)',U:'« son » (déterminant)',W:'« sont » (verbe être)',g:'un mot du groupe nominal (GN)',x:'un mot qui porte un accord',D:'un déterminant',N:'un nom',J:'un adjectif',R:'un pronom',V:'un verbe',B:'un adverbe',P:'une préposition',C:'une conjonction'};
+const NAME={s:'le sujet',q:'le groupe verbal (GV)',e:'un complément de phrase (CP ou CC)',l:'un CC de lieu (où ?)',T:'un CC de temps (quand ?)',Q:'un CC de cause (pourquoi ?)',m:'un CC de manière (comment ?)',d:'un complément du nom (CDN)',o:'un COD',k:'un COI',t:'un attribut',v:'le verbe',p:'un verbe au présent',i:'un verbe à l’imparfait',u:'un verbe au futur',c:'un verbe au passé composé',n:'un infinitif',1:'un verbe du 1er groupe',2:'un verbe du 2e groupe',3:'un verbe du 3e groupe',A:'« a » (verbe avoir)',Z:'« à » (préposition)',F:'« et » (conjonction)',E:'« est » (verbe être)',O:'« on » (pronom)',H:'« ont » (verbe avoir)',U:'« son » (déterminant)',W:'« sont » (verbe être)',g:'un mot du groupe nominal (GN)',x:'un mot qui porte un accord',D:'un déterminant',N:'un nom',J:'un adjectif',R:'un pronom',V:'un verbe',B:'un adverbe',P:'une préposition',C:'une conjonction'};
 const runs=(idx)=>{ const out=[]; idx.forEach(i=>{ const l=out[out.length-1]; if(l&&l[l.length-1]===i-1) l.push(i); else out.push([i]); }); return out; };
 const txt=r=>r.map((k,j)=>S.toks[k].w+(j<r.length-1?sp(k):'')).join('');
 function explain(){
@@ -5486,12 +5621,17 @@ function explain(){
   const IS={
    v:r=>`Avec « hier » ou « demain », le mot « ${txt(r)} » change : c’est le verbe.`,
    s:r=>`Je demande « Qui est-ce qui ${V} ? » et la réponse est « ${txt(r)} » : c’est le sujet.`,
-   q:r=>{ const pr=runs(S.toks.map((t,k)=>EXP(t,'q')?k:-1).filter(k=>k>=0)).find(u=>u.includes(r[0]))||r; return `Le prédicat dit ce qu’on dit du sujet « ${subj} ». Ici on dit : « ${txt(pr)} » (le verbe et ce qui va avec).`; },
+   q:r=>{ const pr=runs(S.toks.map((t,k)=>EXP(t,'q')?k:-1).filter(k=>k>=0)).find(u=>u.includes(r[0]))||r; return `Le groupe verbal (GV) est obligatoire : il contient le verbe « ${V} » et ses compléments. Ici : « ${txt(pr)} ».`; },
    e:r=>`Je le supprime : « ${without(r)} » La phrase reste correcte, et il répond à <b>${qw(r)}</b> C’est un complément de phrase (CP).`,
    o:r=>`Je demande « ${V} quoi ? / qui ? » → « ${txt(r)} », sans préposition : c’est un COD.`,
    k:r=>`Je demande « ${V} à qui ? / à quoi ? » → « ${txt(r)} » avec à ou de devant : c’est un COI.`,
    t:r=>`Après le verbe d’état « ${V} », « ${txt(r)} » décrit « ${subj} » : c’est un attribut.`,
    g:r=>`« ${txt(r)} » : déterminant + nom (+ adjectif) : c’est un groupe nominal.`,
+   l:r=>`Je demande « où ? » : « ${txt(r)} ». On peut le supprimer ou le déplacer : c’est un CC de <b>lieu</b>.`,
+   T:r=>`Je demande « quand ? » : « ${txt(r)} ». On peut le supprimer ou le déplacer : c’est un CC de <b>temps</b>.`,
+   Q:r=>`Je demande « pourquoi ? » ou « à cause de quoi ? » : « ${txt(r)} » : c’est un CC de <b>cause</b>.`,
+   m:r=>`Je demande « comment ? » : « ${txt(r)} » : c’est un CC de <b>manière</b>.`,
+   d:r=>`« ${txt(r)} » complète un nom et commence par une <b>préposition</b> : c’est un complément du nom (CDN).`,
    x:r=>{ const k=r[0], t=S.toks[k], w=t.w, m=/(aux|x)$/i.test(w)?'-x':/s$/i.test(w)?'-s':/e$/i.test(w)?'-e':'';
      let d=''; for(let j=k-1;j>=0&&j>=k-3;j--) if(/D/.test(S.toks[j].c)){ d=S.toks[j].w; break; } let n=''; for(let j=k-1;j>=0&&j>=k-3;j--) if(/N/.test(S.toks[j].c)){ n=S.toks[j].w; break; }
      if(/N/.test(t.c)) return `« ${w} » est un nom au <b>pluriel</b>${d?` : le déterminant « ${d} » est au pluriel`:''}. Il prend la marque <b>${m||'-s'}</b>.`;
@@ -5500,7 +5640,7 @@ function explain(){
   const NO={
    e:r=>`Je supprime « ${txt(r)} » → « ${without(r)} » La phrase n’est plus complète : ce n’est pas un CP.`,
    s:r=>`« Qui est-ce qui ${V} ? » ne donne pas « ${txt(r)} ».`,
-   q:(r,rl)=>rl==='e'?'On peut le supprimer ou le déplacer : c’est un CP. Il ne fait pas partie du prédicat.':rl==='s'?'C’est le sujet. Le prédicat, c’est ce qu’on dit du sujet, pas le sujet lui-même.':'Ce n’est pas ce qu’on dit du sujet.',
+   q:(r,rl)=>rl==='e'?'On peut le supprimer ou le déplacer : c’est un complément de phrase. Il ne fait pas partie du GV.':rl==='s'?'C’est le sujet. Le GV, c’est ce qu’on dit du sujet, pas le sujet lui-même.':'Ce n’est pas ce qu’on dit du sujet.',
    v:r=>`« ${txt(r)} » ne change pas avec « hier » ou « demain » : ce n’est pas le verbe.`,
    o:r=>`« ${V} quoi ? / qui ? » ne donne pas « ${txt(r)} » (ou il y a une préposition).`,
    k:r=>`Il n’y a pas de « à » ou « de » devant : ce n’est pas un COI.`,
