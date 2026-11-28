@@ -1114,6 +1114,7 @@ html.cf-calm *,html.cf-calm *::before,html.cf-calm *::after{animation:none!impor
 /* ===== Historique des versions : à éditer à la main (plus récent en haut) ===== */
 const CHANGELOG = [
   { date: "2026-11-28", versions: [
+    { v: "10.44", desc: "Lernwortschatz Klassenzimmer : contraires et phrases" },
     { v: "10.43", desc: "Allemand 6H : Klassenzimmer, puzzle de mots" },
     { v: "10.42", desc: "Nouvelle section Poésies (4H)" },
     { v: "10.41", desc: "Grammaire 6H : groupe verbal, CC, CDN" },
@@ -8213,7 +8214,7 @@ const AC={der:'#1c7ed6',die:'#e03131',das:'#2f9e44'};
 const KEY='dl-kz-v1'; let SV={}; try{ SV=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ SV={}; } SV.done=SV.done||{};
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(SV)); }catch(e){} };
 /* ---------- le vocabulaire : [clé, article, mot, coupe (nb de lettres de la 1re moitié), français] ---------- */
-const IT=[['schrank','der','Schrank',3,'l’armoire'],['tisch','der','Tisch',2,'la table'],['stuhl','der','Stuhl',2,'la chaise'],['tafel','die','Tafel',2,'le tableau noir'],['computer','der','Computer',3,'l’ordinateur'],['fenster','das','Fenster',3,'la fenêtre'],['bild','das','Bild',2,'l’image, le tableau'],['papierkorb','der','Papierkorb',6,'la corbeille à papier'],['regal','das','Regal',2,'l’étagère'],['tuer','die','Tür',1,'la porte']].map(([k,a,w,c,f])=>({k,a,w,f,p1:w.slice(0,c),p2:w.slice(c),full:a+' '+w}));
+const IT=[['tisch','der','Tisch',2,'la table','Tische'],['stuhl','der','Stuhl',2,'la chaise','Stühle'],['schrank','der','Schrank',3,'l’armoire'],['computer','der','Computer',3,'l’ordinateur'],['papierkorb','der','Papierkorb',6,'la poubelle'],['regal','das','Regal',2,'la bibliothèque'],['bild','das','Bild',2,'l’image'],['fenster','das','Fenster',3,'la fenêtre'],['tuer','die','Tür',1,'la porte'],['tafel','die','Tafel',2,'le tableau'],['schule','die','Schule',4,'l’école'],['klassenzimmer','das','Klassenzimmer',7,'la salle de classe']].map(([k,a,w,c,f,pl])=>({k,a,w,f,pl,p1:w.slice(0,c),p2:w.slice(c),full:a+' '+w}));
 const COL=[['weiss','blanc','#ffffff','#1d2433'],['schwarz','noir','#212529','#fff'],['grau','gris','#868e96','#fff'],['grün','vert','#2f9e44','#fff'],['gelb','jaune','#ffd43b','#1d2433'],['rot','rouge','#e03131','#fff'],['lila','violet','#7048e8','#fff'],['blau','bleu','#1c7ed6','#fff'],['braun','brun','#8d5524','#fff'],['bunt','multicolore','url(#kzBunt)','#1d2433']];
 const S='stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
 const M='class="kzm"';
@@ -8227,19 +8228,24 @@ const PIC={
  bild:`<rect ${M} x="12" y="16" width="76" height="68" rx="3" ${S}/><rect x="22" y="26" width="56" height="48" fill="#e7f5ff" ${S}/><polygon points="22,74 42,44 56,62 64,52 78,74" fill="#69db7c" ${S}/><circle cx="64" cy="36" r="6" fill="#ffd43b" ${S}/>`,
  papierkorb:`<polygon ${M} points="26,38 74,38 68,90 32,90" ${S}/><ellipse cx="50" cy="38" rx="24" ry="5" fill="#fff" ${S}/><circle cx="44" cy="30" r="7" fill="#fff" ${S}/><circle cx="56" cy="27" r="8" fill="#f1f3f5" ${S}/><line x1="40" y1="50" x2="42" y2="82" stroke="#2b2b2b" stroke-width="2"/><line x1="60" y1="50" x2="58" y2="82" stroke="#2b2b2b" stroke-width="2"/>`,
  regal:`<rect ${M} x="14" y="8" width="72" height="84" rx="2" ${S}/><rect x="20" y="14" width="60" height="22" fill="#fff" ${S}/><rect x="20" y="40" width="60" height="22" fill="#fff" ${S}/><rect x="20" y="66" width="60" height="20" fill="#fff" ${S}/><rect x="26" y="20" width="8" height="16" fill="#ff8787"/><rect x="36" y="22" width="8" height="14" fill="#4dabf7"/><rect x="48" y="46" width="10" height="16" fill="#ffd43b"/><rect x="60" y="48" width="8" height="14" fill="#69db7c"/>`,
+ schule:`<polygon ${M} points="10,44 50,14 90,44" ${S}/><rect ${M} x="18" y="44" width="64" height="46" ${S}/><rect x="42" y="62" width="16" height="28" fill="#fff" ${S}/><rect x="26" y="52" width="10" height="10" fill="#e7f5ff" ${S}/><rect x="64" y="52" width="10" height="10" fill="#e7f5ff" ${S}/><line x1="50" y1="14" x2="50" y2="3" ${S}/><polygon points="50,3 62,7 50,11" fill="#e03131"/>`,
+ klassenzimmer:`<polygon ${M} points="8,20 92,20 92,84 8,84" ${S}/><rect x="20" y="28" width="40" height="20" fill="#2f6f4f" ${S}/><rect x="68" y="28" width="16" height="22" fill="#e7f5ff" ${S}/><polygon points="18,64 42,64 44,70 16,70" fill="#fff" ${S}/><polygon points="54,64 78,64 80,70 52,70" fill="#fff" ${S}/><line x1="22" y1="70" x2="22" y2="82" ${S}/><line x1="38" y1="70" x2="38" y2="82" ${S}/><line x1="58" y1="70" x2="58" y2="82" ${S}/><line x1="74" y1="70" x2="74" y2="82" ${S}/>`,
  tuer:`<rect ${M} x="24" y="6" width="52" height="88" rx="3" ${S}/><rect x="32" y="14" width="36" height="30" fill="none" ${S}/><rect x="32" y="52" width="36" height="34" fill="none" ${S}/><circle cx="66" cy="52" r="3.5" fill="#2b2b2b"/>`};
 const pic=(k,col)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="--c:${col||'#f1c27d'}">${PIC[k]}</svg>`;
 const DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kzBunt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e03131"/><stop offset=".25" stop-color="#ffd43b"/><stop offset=".5" stop-color="#2f9e44"/><stop offset=".75" stop-color="#1c7ed6"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs></svg><style>#p-klasse .kzm{fill:var(--c)}</style>';
 const bg=y=>y[2].startsWith('url')?'linear-gradient(135deg,#e03131,#ffd43b,#2f9e44,#1c7ed6,#7048e8)':y[2];
 const art=a=>`<span style="color:${AC[a]}">${a}</span>`;
-const state={tab:0,board:0,done:{},sel:null,pool:[],ci:0,fr:false,wq:[],wi:0,wart:'',wfb:null,cq:null};
-root.innerHTML=DEFS+'<div class="kz-h">Unser Klassenzimmer · Vocabulaire 6H (cahier, chapitre 4)</div><div class="kz-tabs" id="kzT"></div><div id="kzM"></div>';
+const ADJ=[['schwarz','weiss','noir·e','blanc·he'],['alt','neu','vieux·vieille','nouveau·nouvelle'],['klein','gross','petit·e','grand·e']];
+const ADJ_LIST='<div class="kz-card" style="margin-top:12px"><p class="kz-h">Les contraires (≠)</p>'+ADJ.map(a=>`<div class="kz-sent" style="font-size:19px"><button data-sa="${a[0]}" style="border:0;background:none;font:inherit;color:inherit">🔊 ${a[0]}</button> ≠ <button data-sa="${a[1]}" style="border:0;background:none;font:inherit;color:inherit">🔊 ${a[1]}</button><br><small style="font-weight:700;color:#495057">${a[2]} ≠ ${a[3]}</small></div>`).join('')+'</div>';
+const SENT=[['Der Schrank ist braun.','L’armoire est brune.','der Schrank','ist','braun',['braun','grau','blau','gelb']],['Die Tische sind klein.','Les tables sont petites.','die Tische','sind','klein',['klein','gross','alt','neu']],['Der Stuhl ist alt.','La chaise est vieille.','der Stuhl','ist','alt',['alt','neu','klein','gross']],['Die Tafel ist schwarz.','Le tableau est noir.','die Tafel','ist','schwarz',['schwarz','weiss','grün','rot']],['Das Fenster ist gross.','La fenêtre est grande.','das Fenster','ist','gross',['gross','klein','alt','neu']],['Die Tafel ist grün.','Le tableau est vert.','die Tafel','ist','grün',['grün','rot','blau','gelb']],['Mein Klassenzimmer ist neu.','Ma salle de classe est neuve.','Mein Klassenzimmer','ist','neu',['neu','alt','klein','gross']],['Mein Klassenzimmer ist gross.','Ma salle de classe est grande.','Mein Klassenzimmer','ist','gross',['gross','klein','bunt','alt']]];
+const state={gq:null,tab:0,board:0,done:{},sel:null,pool:[],ci:0,fr:false,wq:[],wi:0,wart:'',wfb:null,cq:null};
+root.innerHTML=DEFS+'<div class="kz-h">Unser Klassenzimmer · Lernwortschatz 6H (cahier, chapitre 4)</div><div class="kz-tabs" id="kzT"></div><div id="kzM"></div>';
 const $=id=>root.querySelector('#'+id);
-const TABS=[['🧩','Puzzle'],['🃏','Cartes'],['✏️','Écrire'],['🎨','Farben']];
+const TABS=[['🧩','Puzzle'],['🃏','Cartes'],['✏️','Écrire'],['🎨','Farben'],['⚖️','Sätze']];
 const isDone=n=>!!SV.done[n]; const mark=n=>{ if(!SV.done[n]){ SV.done[n]=1; save(); paintTabs(); } };
 function paintTabs(){ $('kzT').innerHTML=TABS.map((t,i)=>`<button data-t="${i}" class="${isDone(i)?'done':''}" aria-pressed="${i===state.tab}"><b>${t[0]}</b>${t[1]}</button>`).join(''); }
 /* ---------- 1 · Puzzle ---------- */
-const BOARDS=[IT.slice(0,5),IT.slice(5,10)];
+const BOARDS=[IT.slice(0,6),IT.slice(6,12)];
 function newBoard(){ const B=BOARDS[state.board]; state.done={}; state.sel=null; state.pool=shuf(B.map(x=>x.k)); }
 function puzzle(){ if(!state.pool.length&&!Object.keys(state.done).length) newBoard(); const B=BOARDS[state.board];
   const cards=B.map(x=>{ const ok=state.done[x.k]; return `<div class="kz-pz" data-k="${x.k}">${pic(x.k)}<div class="kz-lab"><span class="kz-f" style="--ac:${AC[x.a]}">${art(x.a)} ${esc(x.p1)}</span><span class="kz-slot${ok?' ok':''}" data-slot="${x.k}">${ok?esc(x.p2):'&nbsp;&nbsp;&nbsp;'}</span></div></div>`; }).join('');
@@ -8258,7 +8264,7 @@ function endDrag(e){ if(!drag||e.pointerId!==drag.id) return; const d=drag; drag
 root.addEventListener('pointerup',endDrag); root.addEventListener('pointercancel',e=>{ if(drag){ drag.el.classList.remove('drag'); drag.el.style.cssText=''; drag=null; paint(); } });
 /* ---------- 2 · Cartes ---------- */
 function cartes(){ const x=IT[state.ci];
-  return `<div class="kz-card kz-big">${pic(x.k)}<div class="kz-w">${art(x.a)} ${esc(x.w)}</div><div class="kz-fr">${state.fr?esc(x.f):'&nbsp;'}</div><div class="kz-btns"><button class="kz-go alt" data-a="prev">⬅️</button><button class="kz-go" data-a="say">🔊</button><button class="kz-go alt" data-a="fr">🇫🇷 Voir</button><button class="kz-go alt" data-a="next">➡️</button></div><p class="kz-h">${state.ci+1} / ${IT.length} · <span style="color:${AC.der}">der</span> · <span style="color:${AC.die}">die</span> · <span style="color:${AC.das}">das</span></p></div><div class="kz-list">${IT.map((y,i)=>`<button data-li="${i}">${pic(y.k)}<span>${art(y.a)} <b>${esc(y.w)}</b><br><small>${esc(y.f)}</small></span></button>`).join('')}</div>`; }
+  return `<div class="kz-card kz-big">${pic(x.k)}<div class="kz-w">${art(x.a)} ${esc(x.w)}${x.pl?`<small style="font-size:18px;color:#495057">, <span style="color:${AC.die}">die</span> ${esc(x.pl)}</small>`:''}</div><div class="kz-fr">${state.fr?esc(x.f)+(x.pl?' · '+esc(x.pl)+' = pluriel':''):'&nbsp;'}</div><div class="kz-btns"><button class="kz-go alt" data-a="prev">⬅️</button><button class="kz-go" data-a="say">🔊</button><button class="kz-go alt" data-a="fr">🇫🇷 Voir</button><button class="kz-go alt" data-a="next">➡️</button></div><p class="kz-h">${state.ci+1} / ${IT.length} · <span style="color:${AC.der}">der</span> · <span style="color:${AC.die}">die</span> · <span style="color:${AC.das}">das</span></p></div><div class="kz-list">${IT.map((y,i)=>`<button data-li="${i}">${pic(y.k)}<span>${art(y.a)} <b>${esc(y.w)}</b><br><small>${esc(y.f)}</small></span></button>`).join('')}</div>${ADJ_LIST}`; }
 /* ---------- 3 · Écrire ---------- */
 function newW(){ state.wq=shuf(IT); state.wi=0; state.wart=''; state.wfb=null; }
 function ecrire(){ if(!state.wq.length) newW(); const x=state.wq[state.wi%state.wq.length]; const fb=state.wfb;
@@ -8270,7 +8276,12 @@ function wcheck(){ const x=state.wq[state.wi%state.wq.length]; const v=($('kzIn'
 function newC(){ const x=IT[Math.floor(Math.random()*IT.length)], c=COL[Math.floor(Math.random()*COL.length)]; const wrong=shuf(COL.filter(y=>y!==c)).slice(0,3); state.cq={x,c,o:shuf([c].concat(wrong)),a:null}; }
 function farben(){ if(!state.cq) newC(); const Q=state.cq, x=Q.x, c=Q.c; const sent=`${x.a[0].toUpperCase()+x.a.slice(1)} ${x.w} ist ${c[0]}.`;
   return `<div class="kz-card kz-big"><div class="kz-sw">${COL.map((y,i)=>`<button data-sw="${i}" style="background:${bg(y)};color:${y[3]}">${y[0]}</button>`).join('')}</div><hr style="border:0;border-top:2px dashed #e0cf86;margin:8px 0">${pic(x.k,c[2])}<div class="kz-sent">Welche Farbe hat ${art(x.a)} ${esc(x.w)} ?</div><div class="kz-opts">${Q.o.map((y,i)=>`<button data-co="${i}" class="${Q.a!==null?(y===c?'ok':(Q.a===i?'ko':'')):''}" style="background:${bg(y)};color:${y[3]}">${y[0]}</button>`).join('')}</div>${Q.a!==null?`<div class="kz-fb ${Q.o[Q.a]===c?'ok':'ko'}"><span class="kz-sent" style="font-size:20px">${esc(sent)}</span><br><small>${esc(x.f)} → ${esc(c[1])}</small></div><div class="kz-btns"><button class="kz-go" data-a="cn">➡️ Suivant</button></div>`:`<div class="kz-btns"><button class="kz-go alt" data-a="cl">🔊 Écouter la question</button></div>`}</div>`; }
-function paint(){ paintTabs(); $('kzM').innerHTML=[puzzle,cartes,ecrire,farben][state.tab](); }
+function newG(){ const t=Math.random()<.5?0:1; let q; if(t===0){ const a=pick(ADJ), r=Math.random()<.5; const w=r?a[0]:a[1], c=r?a[1]:a[0]; const o=shuf([c].concat(shuf(ADJ.flatMap(x=>[x[0],x[1]]).filter(x=>x!==c&&x!==w)).slice(0,3))); q={t:0,w,c,o,a:null,fr:r?a[2]+' ≠ '+a[3]:a[3]+' ≠ '+a[2]}; } else { const s=pick(SENT); q={t:1,s,o:shuf(s[5]),c:s[4],a:null}; } state.gq=q; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function saetze(){ if(!state.gq) newG(); const q=state.gq; const res=q.a!==null; const ok=res&&q.o[q.a]===q.c;
+  const head=q.t===0?`<div class="kz-sent">Das Gegenteil von <b>${esc(q.w)}</b> ?</div>`:`<div class="kz-sent">${esc(q.s[2])} ${esc(q.s[3])} <span style="border-bottom:4px solid #1c7ed6;padding:0 14px">${res?esc(q.c):'&nbsp;&nbsp;&nbsp;&nbsp;'}</span> .</div><div class="kz-fr">${esc(q.s[1].replace(/ [^ ]+\.$/,' …'))}</div>`;
+  return `<div class="kz-card kz-big">${head}<div class="kz-opts">${q.o.map((w,i)=>`<button data-go="${i}" class="${res?(w===q.c?'ok':(q.a===i?'ko':'')):''}" style="background:#fff;color:#1d2433;border:2px solid #ced4da">${esc(w)}</button>`).join('')}</div>${res?`<div class="kz-fb ${ok?'ok':'ko'}">${q.t===0?`${esc(q.w)} ≠ <b>${esc(q.c)}</b><br><small>${esc(q.fr)}</small>`:`<span class="kz-sent" style="font-size:20px">${esc(q.s[0])}</span><br><small>${esc(q.s[1])}</small>`}</div><div class="kz-btns"><button class="kz-go" data-a="gn">➡️ Suivant</button></div>`:`<div class="kz-btns"><button class="kz-go alt" data-a="gl">🔊 Écouter</button></div>`}</div>`; }
+function paint(){ paintTabs(); $('kzM').innerHTML=[puzzle,cartes,ecrire,farben,saetze][state.tab](); }
 root.addEventListener('click',e=>{ const b=e.target.closest('button,.kz-pz'); if(!b||!root.contains(b)) return;
   if(b.dataset.t!==undefined){ state.tab=+b.dataset.t; state.sel=null; paint(); return; }
   if(b.classList.contains('kz-pz')){ if(state.tab!==0) return; const k=b.dataset.k; if(state.done[k]){ sayDe(IT.find(y=>y.k===k).full); return; } if(state.sel) drop(state.sel,k); return; }
@@ -8278,7 +8289,11 @@ root.addEventListener('click',e=>{ const b=e.target.closest('button,.kz-pz'); if
   if(b.dataset.art){ state.wart=b.dataset.art; const v=($('kzIn')||{}).value; state.wfb=state.wfb&&!state.wfb.ok?null:state.wfb; paint(); const i=$('kzIn'); if(i&&v) i.value=v; return; }
   if(b.dataset.sw!==undefined){ sayDe(COL[+b.dataset.sw][0]); return; }
   if(b.dataset.co!==undefined){ const Q=state.cq; if(Q.a!==null) return; Q.a=+b.dataset.co; const ok=Q.o[Q.a]===Q.c; if(ok){ mark(3); } pc(ok); sayDe(`${Q.x.a[0].toUpperCase()+Q.x.a.slice(1)} ${Q.x.w} ist ${Q.c[0]}.`); paint(); return; }
+  if(b.dataset.sa){ sayDe(b.dataset.sa); return; }
+  if(b.dataset.go!==undefined){ const q=state.gq; if(q.a!==null) return; q.a=+b.dataset.go; const ok=q.o[q.a]===q.c; if(ok) mark(4); pc(ok); sayDe(q.t===1?q.s[0]:q.w+' '+q.c); paint(); return; }
   const a=b.dataset.a; if(!a) return;
+  if(a==='gn'){ newG(); paint(); return; }
+  if(a==='gl'){ const q=state.gq; sayDe(q.t===1?q.s[0].replace(q.c,'…'):'Das Gegenteil von '+q.w); return; }
   if(a==='b0'||a==='b1'){ state.board=+a[1]; state.pool=[]; state.done={}; state.sel=null; paint(); return; }
   if(a==='again'){ state.pool=[]; state.done={}; paint(); return; }
   if(a==='prev'){ state.ci=(state.ci+IT.length-1)%IT.length; state.fr=false; paint(); sayDe(IT[state.ci].full); return; }
