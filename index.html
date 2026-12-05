@@ -1009,6 +1009,7 @@ html.cf-calm *,html.cf-calm *::before,html.cf-calm *::after{animation:none!impor
 #p-klasse .kz-opts button.ok{outline:5px solid #2f9e44}#p-klasse .kz-opts button.ko{outline:5px solid #e03131}
 #p-klasse .kz-opts button svg{width:90px;height:90px;display:block;margin:auto}
 #p-klasse .kz-tabs[id=kzL] button{flex-direction:row;gap:6px;min-width:0;font-size:14px}
+#p-klasse .kz-tl{background:#f7edc4;border:2px solid #e8d78e;border-radius:6px;padding:9px 12px;font:800 19px/1 "Trebuchet MS",system-ui,sans-serif;box-shadow:0 2px 0 #d3c27a;color:#1d2433;min-height:44px}
 #p-klasse .kz-sent{font:800 22px/1.3 "Trebuchet MS",system-ui,sans-serif;text-align:center;margin:6px 0}
 </style>
 </head>
@@ -1116,6 +1117,7 @@ html.cf-calm *,html.cf-calm *::before,html.cf-calm *::after{animation:none!impor
 /* ===== Historique des versions : à éditer à la main (plus récent en haut) ===== */
 const CHANGELOG = [
   { date: "2026-12-05", versions: [
+    { v: "10.46", desc: "Allemand 6H : jeu Traduire (FR/DE, morceaux)" },
     { v: "10.45", desc: "Allemand 6H : Wortschatz 4 Mathe et géométrie" },
   ] },
   { date: "2026-11-28", versions: [
@@ -8267,17 +8269,17 @@ const ADJ=[['schwarz','weiss','noir·e','blanc·he'],['alt','neu','vieux·vieill
 const ADJ_LIST='<div class="kz-card" style="margin-top:12px"><p class="kz-h">Les contraires (≠)</p>'+ADJ.map(a=>`<div class="kz-sent" style="font-size:19px"><button data-sa="${a[0]}" style="border:0;background:none;font:inherit;color:inherit">🔊 ${a[0]}</button> ≠ <button data-sa="${a[1]}" style="border:0;background:none;font:inherit;color:inherit">🔊 ${a[1]}</button><br><small style="font-weight:700;color:#495057">${a[2]} ≠ ${a[3]}</small></div>`).join('')+'</div>';
 const EXTRA_B='<div class="kz-card" style="margin-top:12px"><p class="kz-h">Compter (zählen)</p>'+[['in Einerschritten zählen','1-2-3-4-5-6','compter de un en un'],['in Zehnerschritten zählen','10-20-30-40-50','de dix en dix'],['in Hunderterschritten zählen','100-200-300-400-500','de cent en cent'],['in Tausenderschritten zählen','1000-2000-3000-4000','de mille en mille']].map(a=>`<div class="kz-sent" style="font-size:17px"><button data-sa="${a[0]}" style="border:0;background:none;font:inherit;color:inherit">🔊 ${a[0]}</button><br><small style="font-weight:700;color:#495057">${a[1]} · ${a[2]}</small></div>`).join('')+'</div>';
 const SENT=[['Der Schrank ist braun.','L’armoire est brune.','der Schrank','ist','braun',['braun','grau','blau','gelb']],['Die Tische sind klein.','Les tables sont petites.','die Tische','sind','klein',['klein','gross','alt','neu']],['Der Stuhl ist alt.','La chaise est vieille.','der Stuhl','ist','alt',['alt','neu','klein','gross']],['Die Tafel ist schwarz.','Le tableau est noir.','die Tafel','ist','schwarz',['schwarz','weiss','grün','rot']],['Das Fenster ist gross.','La fenêtre est grande.','das Fenster','ist','gross',['gross','klein','alt','neu']],['Die Tafel ist grün.','Le tableau est vert.','die Tafel','ist','grün',['grün','rot','blau','gelb']],['Mein Klassenzimmer ist neu.','Ma salle de classe est neuve.','Mein Klassenzimmer','ist','neu',['neu','alt','klein','gross']],['Mein Klassenzimmer ist gross.','Ma salle de classe est grande.','Mein Klassenzimmer','ist','gross',['gross','klein','bunt','alt']]];
-const state={qq:null,gq:null,tab:0,board:0,done:{},sel:null,pool:[],ci:0,fr:false,wq:[],wi:0,wart:'',wfb:null,cq:null};
+const state={tq:null,qq:null,gq:null,tab:0,board:0,done:{},sel:null,pool:[],ci:0,fr:false,wq:[],wi:0,wart:'',wfb:null,cq:null};
 root.innerHTML=DEFS+'<div class="kz-tabs" id="kzL"></div><div class="kz-h" id="kzH"></div><div class="kz-tabs" id="kzT"></div><div id="kzM"></div>';
 const $=id=>root.querySelector('#'+id);
-const LISTS=[{n:'Klassenzimmer',ic:'🏫',h:'Unser Klassenzimmer · Lernwortschatz 6H (cahier, chapitre 4)',tabs:[['🧩','Puzzle'],['🃏','Cartes'],['✏️','Écrire'],['🎨','Farben'],['⚖️','Sätze']]},{n:'Mathe',ic:'📐',h:'Wortschatz 4 · Mathe und Geometrie · 6H',tabs:[['🧩','Puzzle'],['🃏','Cartes'],['✏️','Écrire'],['🎯','Quiz']]}];
+const LISTS=[{n:'Klassenzimmer',ic:'🏫',h:'Unser Klassenzimmer · Lernwortschatz 6H (cahier, chapitre 4)',tabs:[['🧩','Puzzle'],['🃏','Cartes'],['✏️','Écrire'],['🎨','Farben'],['⚖️','Sätze'],['🔁','Traduire']]},{n:'Mathe',ic:'📐',h:'Wortschatz 4 · Mathe und Geometrie · 6H',tabs:[['🧩','Puzzle'],['🃏','Cartes'],['✏️','Écrire'],['🎯','Quiz'],['🔁','Traduire']]}];
 let TABS=LISTS[0].tabs;
 const dk=n=>L?'m'+n:n;
 const isDone=n=>!!SV.done[dk(n)]; const mark=n=>{ if(!SV.done[dk(n)]){ SV.done[dk(n)]=1; save(); paintTabs(); } };
 function paintTabs(){ $('kzL').innerHTML=LISTS.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===L}"><b>${l.ic}</b>${l.n}</button>`).join(''); $('kzH').textContent=LISTS[L].h; $('kzT').innerHTML=TABS.map((t,i)=>`<button data-t="${i}" class="${isDone(i)?'done':''}" aria-pressed="${i===state.tab}"><b>${t[0]}</b>${t[1]}</button>`).join(''); }
 /* ---------- 1 · Puzzle ---------- */
 let BOARDS=[IT.slice(0,6),IT.slice(6,12)];
-function setList(i){ L=i; IT=i?IT_B:IT_A; BOARDS=[]; for(let j=0;j<IT.length;j+=6) BOARDS.push(IT.slice(j,j+6)); TABS=LISTS[i].tabs; Object.assign(state,{tab:0,board:0,done:{},sel:null,pool:[],ci:0,fr:false,wq:[],wi:0,wart:'',wfb:null,cq:null,gq:null,qq:null}); paint(); }
+function setList(i){ L=i; IT=i?IT_B:IT_A; BOARDS=[]; for(let j=0;j<IT.length;j+=6) BOARDS.push(IT.slice(j,j+6)); TABS=LISTS[i].tabs; Object.assign(state,{tab:0,board:0,done:{},sel:null,pool:[],ci:0,fr:false,wq:[],wi:0,wart:'',wfb:null,cq:null,gq:null,qq:null,tq:null}); paint(); }
 function newBoard(){ const B=BOARDS[state.board]; state.done={}; state.sel=null; state.pool=shuf(B.map(x=>x.k)); }
 function puzzle(){ if(!state.pool.length&&!Object.keys(state.done).length) newBoard(); const B=BOARDS[state.board];
   const cards=B.map(x=>{ const ok=state.done[x.k]; return `<div class="kz-pz" data-k="${x.k}">${pic(x.k)}<div class="kz-lab" style="font-size:${(x.a.length+x.w.length)>13?14:18}px"><span class="kz-f" style="--ac:${AC[x.a]}">${art(x.a)} ${esc(x.p1)}${x.sp?'&nbsp;':''}</span><span class="kz-slot${ok?' ok':''}" data-slot="${x.k}">${ok?esc(x.p2):'&nbsp;&nbsp;&nbsp;'}</span></div></div>`; }).join('');
@@ -8318,7 +8320,26 @@ function quiz(){ if(!state.qq) newQ(); const q=state.qq, res=q.a!==null, ok=res&
   const head=q.t===0?`<div class="kz-big">${pic(q.x.k)}</div><div class="kz-sent">Wie heisst das ?</div>`:`<div class="kz-sent">Welche Figur ist <b>${q.x.a?art(q.x.a)+' ':''}${esc(q.x.w)}</b> ?</div>`;
   const opts=q.t===0?`<div class="kz-opts">${q.o.map((y,i)=>`<button data-qo="${i}" class="${res?(y===q.x?'ok':(q.a===i?'ko':'')):''}" style="background:#fff;color:#1d2433;border:2px solid #ced4da;font-size:16px">${y.a?art(y.a)+' ':''}${esc(y.w)}</button>`).join('')}</div>`:`<div class="kz-opts">${q.o.map((y,i)=>`<button data-qo="${i}" class="${res?(y===q.x?'ok':(q.a===i?'ko':'')):''}" style="background:#fff;border:2px solid #ced4da;padding:6px">${pic(y.k)}</button>`).join('')}</div>`;
   return `<div class="kz-card kz-big">${head}${opts}${res?`<div class="kz-fb ${ok?'ok':'ko'}">${q.x.a?art(q.x.a)+' ':''}<b>${esc(q.x.w)}</b><br><small>${esc(q.x.f)}</small></div><div class="kz-btns"><button class="kz-go" data-a="qn">➡️ Suivant</button></div>`:`<div class="kz-btns"><button class="kz-go alt" data-a="ql">🔊 Écouter</button></div>`}</div>`; }
-function paint(){ paintTabs(); $('kzM').innerHTML=(L?[puzzle,cartes,ecrire,quiz]:[puzzle,cartes,ecrire,farben,saetze])[state.tab](); }
+const sayFr=t=>{ try{ speak(String(t),'fr'); }catch(e){} };
+function newT(){ const x=pick(IT), t=Math.floor(Math.random()*3); const q={t,x,a:null,built:[],bad:false,ok:false};
+  if(t===0){ const seq=[]; if(x.a) seq.push(x.a); seq.push(x.p1); seq.push(x.p2); const used=new Set(seq); const dec=[]; shuf(IT.filter(y=>y!==x)).forEach(y=>{ [y.p1,y.p2].forEach(z=>{ if(dec.length<2&&!used.has(z)&&!dec.includes(z)) dec.push(z); }); });
+    q.seq=seq; q.tiles=shuf(seq.concat(dec).map((v,i)=>({v,i}))); }
+  else if(t===1){ const o=shuf([x.f].concat(shuf([...new Set(IT.filter(y=>y.f!==x.f).map(y=>y.f))]).slice(0,3))); q.o=o; q.c=o.indexOf(x.f); }
+  else { const o=shuf([x.full].concat(shuf(IT.filter(y=>y!==x).map(y=>y.full)).slice(0,3))); q.o=o; q.c=o.indexOf(x.full); }
+  state.tq=q; }
+function trad(){ if(!state.tq) newT(); const q=state.tq, x=q.x, res=q.ok||q.a!==null||q.bad;
+  let head,body='';
+  if(q.t===0){ head=`<div class="kz-sent">Comment dit-on en allemand ?</div><div class="kz-w">🇫🇷 ${esc(x.f)}</div>`;
+    const bl=q.built.map((i,k)=>`<button class="kz-tl" data-tb="${k}" ${q.ok?'disabled':''}>${esc(q.tiles.find(t=>t.i===i).v)}</button>`).join('');
+    const pool=q.tiles.filter(t=>!q.built.includes(t.i)).map(t=>`<button class="kz-tl" data-tl="${t.i}">${esc(t.v)}</button>`).join('');
+    body=`<div class="kz-pool" style="background:#fff;border:3px dashed #1c7ed6;min-height:64px;margin:6px 0">${bl||'<span class="kz-h">Touche les morceaux dans l’ordre…</span>'}</div>${q.ok?'':`<div class="kz-pool">${pool}</div>`}`; }
+  else if(q.t===1){ head=`<div class="kz-sent">Que veut dire…</div><div class="kz-w">🇩🇪 ${x.a?art(x.a)+' ':''}${esc(x.w)}</div>`; body=`<div class="kz-opts">${q.o.map((o,i)=>`<button data-tm="${i}" class="${q.a!==null?(i===q.c?'ok':(q.a===i?'ko':'')):''}" style="background:#fff;color:#1d2433;border:2px solid #ced4da;font-size:16px">${esc(o)}</button>`).join('')}</div>`; }
+  else { head=`<div class="kz-sent">Comment dit-on en allemand ?</div><div class="kz-w">🇫🇷 ${esc(x.f)}</div>`; body=`<div class="kz-opts">${q.o.map((o,i)=>`<button data-tm="${i}" class="${q.a!==null?(i===q.c?'ok':(q.a===i?'ko':'')):''}" style="background:#fff;color:#1d2433;border:2px solid #ced4da;font-size:16px">${esc(o)}</button>`).join('')}</div>`; }
+  const good=q.t===0?q.ok:(q.a!==null&&q.a===q.c);
+  const fb=res?`<div class="kz-fb ${good?'ok':'ko'}">${x.a?art(x.a)+' ':''}<b>${esc(x.w)}</b>${x.pl?', die '+esc(x.pl):''}<br><small>${esc(x.f)}</small>${q.bad&&q.t===0?'<br><small>Ce n’est pas le bon ordre : recommence.</small>':''}</div>`:'';
+  const btns=(res&&!(q.bad&&q.t===0)?`<button class="kz-go" data-a="tn">➡️ Suivant</button>`:(q.t===0&&q.bad?`<button class="kz-go" data-a="tr">↩️ Recommencer</button>`:''))+`<button class="kz-go alt" data-a="tsay">🔊 ${q.t===1?'Écouter':'Écouter le mot'}</button>`;
+  return `<div class="kz-card kz-big">${head}${body}${fb}<div class="kz-btns">${btns}</div><p class="kz-h">${q.t===0?'Reconstitue le mot avec ses morceaux (2 sont en trop).':q.t===1?'Allemand → français':'Français → allemand'}</p></div>`; }
+function paint(){ paintTabs(); $('kzM').innerHTML=(L?[puzzle,cartes,ecrire,quiz,trad]:[puzzle,cartes,ecrire,farben,saetze,trad])[state.tab](); }
 root.addEventListener('click',e=>{ const b=e.target.closest('button,.kz-pz'); if(!b||!root.contains(b)) return;
   if(b.dataset.t!==undefined){ state.tab=+b.dataset.t; state.sel=null; paint(); return; }
   if(b.classList.contains('kz-pz')){ if(state.tab!==0) return; const k=b.dataset.k; if(state.done[k]){ sayDe(IT.find(y=>y.k===k).full); return; } if(state.sel) drop(state.sel,k); return; }
@@ -8328,9 +8349,15 @@ root.addEventListener('click',e=>{ const b=e.target.closest('button,.kz-pz'); if
   if(b.dataset.co!==undefined){ const Q=state.cq; if(Q.a!==null) return; Q.a=+b.dataset.co; const ok=Q.o[Q.a]===Q.c; if(ok){ mark(3); } pc(ok); sayDe(`${Q.x.a[0].toUpperCase()+Q.x.a.slice(1)} ${Q.x.w} ist ${Q.c[0]}.`); paint(); return; }
   if(b.dataset.l!==undefined){ if(+b.dataset.l!==L) setList(+b.dataset.l); return; }
   if(b.dataset.qo!==undefined){ const q=state.qq; if(q.a!==null) return; q.a=+b.dataset.qo; const ok=q.o[q.a]===q.x; if(ok) mark(3); pc(ok); sayDe(q.x.full); paint(); return; }
+  if(b.dataset.tl!==undefined){ const q=state.tq; if(q.ok) return; q.built.push(+b.dataset.tl); q.bad=false; if(q.built.length===q.seq.length){ const got=q.built.map(i=>q.tiles.find(t=>t.i===i).v), okk=got.every((v,k)=>v===q.seq[k]); if(okk){ q.ok=true; sayDe(q.x.full); mark(state.tab); pc(true); } else { q.bad=true; pc(false); } } paint(); return; }
+  if(b.dataset.tb!==undefined){ const q=state.tq; if(q.ok) return; q.built.splice(+b.dataset.tb,1); q.bad=false; paint(); return; }
+  if(b.dataset.tm!==undefined){ const q=state.tq; if(q.a!==null) return; q.a=+b.dataset.tm; const okk=q.a===q.c; if(okk) mark(state.tab); pc(okk); sayDe(q.x.full); paint(); return; }
   if(b.dataset.sa){ sayDe(b.dataset.sa); return; }
   if(b.dataset.go!==undefined){ const q=state.gq; if(q.a!==null) return; q.a=+b.dataset.go; const ok=q.o[q.a]===q.c; if(ok) mark(4); pc(ok); sayDe(q.t===1?q.s[0]:q.w+' '+q.c); paint(); return; }
   const a=b.dataset.a; if(!a) return;
+  if(a==='tn'){ newT(); paint(); return; }
+  if(a==='tr'){ const q=state.tq; q.built=[]; q.bad=false; paint(); return; }
+  if(a==='tsay'){ const q=state.tq; if(q.t===0) sayFr(q.x.f); else sayDe(q.x.full); return; }
   if(a==='gn'){ newG(); paint(); return; }
   if(a==='qn'){ newQ(); paint(); return; }
   if(a==='ql'){ sayDe(state.qq.x.full); return; }
@@ -8349,7 +8376,7 @@ root.addEventListener('click',e=>{ const b=e.target.closest('button,.kz-pz'); if
   if(a==='cn'){ newC(); paint(); return; }
 });
 root.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='kzIn'){ e.preventDefault(); const fb=state.wfb; if(fb&&fb.ok){ state.wi++; state.wart=''; state.wfb=null; paint(); } else wcheck(); } });
-window.__kz={get IT(){return IT},COL,setList};
+window.__kz={get IT(){return IT},COL,setList,tq:()=>state.tq};
 paint();
 })();
 </script>
